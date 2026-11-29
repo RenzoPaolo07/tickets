@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>24 Días Contigo, Mi Pequeña Gigi • Calendario de Adviento</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0d090a', velvetDark: '#171012', wineDeep: '#590d22',
+            wineRich: '#7a1428', goldAntique: '#d4af37', goldSoft: '#e8c96b',
+            ivoryParchment: '#f5efe6',
+          },
+          fontFamily: {
+            serifEditorial: ['"Cormorant Garamond"', 'serif'],
+            sansBody: ['"Plus Jakarta Sans"', 'sans-serif'],
+            scriptSignature: ['"Alex Brush"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root { --obsidian:#0d090a; --velvet-dark:#171012; --wine-deep:#590d22; --wine-rich:#7a1428; --gold-antique:#d4af37; --gold-soft:#e8c96b; --ivory-parchment:#f5efe6; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: var(--obsidian); color: var(--ivory-parchment);
+      font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(89,13,34,.34) 0%, transparent 45%),
+        radial-gradient(circle at 85% 42%, rgba(122,20,40,.25) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(89,13,34,.32) 0%, transparent 50%);
+      transition: background-image 1s ease;
+    }
+    body.moon-mode {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(30, 58, 138, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 80% 60%, rgba(88, 28, 135, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(15, 23, 42, 0.55) 0%, transparent 55%) !important;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0d090a; }
+    ::-webkit-scrollbar-thumb { background: #590d22; border-radius: 9999px; border: 1px solid rgba(212,175,55,.35); }
+
+    #ambientDustCanvas, #celebrationCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #ambientDustCanvas { z-index: 1; }
+    #celebrationCanvas { z-index: 95; }
+
+    .luxury-card {
+      background: linear-gradient(155deg, rgba(23,16,18,.92) 0%, rgba(13,9,10,.96) 100%);
+      border: 1px solid rgba(212,175,55,.32);
+      box-shadow: 0 16px 40px rgba(0,0,0,.65), inset 0 1px 0 rgba(245,239,230,.06);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg,#f5efe6 0%,#e8c96b 48%,#d4af37 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .gold-divider { height: 1px; background: linear-gradient(90deg, transparent 0%, rgba(212,175,55,.6) 50%, transparent 100%); }
+
+    /* ADVENT DOORS */
+    .advent-door {
+      position: relative; border-radius: 16px;
+      background: linear-gradient(155deg,#1b1114 0%,#100a0c 100%);
+      border: 1px solid rgba(212,175,55,.35);
+      box-shadow: 0 10px 26px rgba(0,0,0,.6), inset 0 1px 0 rgba(245,239,230,.07);
+      transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .35s ease;
+      cursor: pointer; overflow: hidden;
+    }
+    .advent-door::before {
+      content:""; position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(89,13,34,.28) 0%, transparent 55%);
+      clip-path: polygon(0 0, 100% 0, 50% 48%);
+      border-bottom: 1px solid rgba(212,175,55,.25); pointer-events:none;
+    }
+    .advent-door:hover { transform: translateY(-4px); border-color:#d4af37; box-shadow: 0 14px 32px rgba(89,13,34,.48), 0 0 18px rgba(212,175,55,.2); }
+    .advent-door:active { transform: scale(.97); }
+    .advent-door.opened { background: linear-gradient(155deg, rgba(89,13,34,.42) 0%, rgba(23,16,18,.94) 100%); border-color: rgba(212,175,55,.65); }
+    .advent-door.locked { opacity:.72; }
+    .advent-door.locked:hover { border-color: rgba(212,175,55,.5); }
+    .advent-door.day-24 { background: linear-gradient(145deg,#4b0b1d 0%,#1d0c10 60%,#12090b 100%); border:1.5px solid #d4af37; box-shadow: 0 12px 35px rgba(89,13,34,.65), 0 0 25px rgba(212,175,55,.25); }
+
+    .wax-seal-badge {
+      width:56px; height:56px; border-radius:50%;
+      background: radial-gradient(circle at 30% 28%, #8f1830 0%, #590d22 55%, #320612 100%);
+      border: 1.5px solid rgba(212,175,55,.7);
+      box-shadow: 0 6px 14px rgba(0,0,0,.65), inset 0 2px 4px rgba(255,225,225,.25), inset 0 -3px 6px rgba(15,2,6,.75);
+      display:flex; align-items:center; justify-content:center; transition: transform .3s ease;
+    }
+    .advent-door:hover .wax-seal-badge { transform: scale(1.07); }
+    .advent-door.opened .wax-seal-badge { background: radial-gradient(circle at 30% 28%, #e8c96b 0%, #d4af37 60%, #99791a 100%); border-color:#f5efe6; }
+    .advent-door.opening .wax-seal-badge { animation: sealBreak 0.6s ease; }
+    @keyframes sealBreak {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.35) rotate(10deg); filter: brightness(1.5); }
+      70% { transform: scale(.85) rotate(-8deg); }
+      100% { transform: scale(1); }
+    }
+
+    /* SECRET CLUE */
+    .secret-clue-char {
+      display:inline-block; color:#e8c96b; font-weight:700;
+      text-shadow: 0 0 12px rgba(212,175,55,.85), 0 0 24px rgba(212,175,55,.45);
+      border-bottom: 1.5px dashed #d4af37; padding: 0 2px; border-radius:3px;
+      animation: clueShimmer 2.5s infinite ease-in-out;
+    }
+    .parchment-paper .secret-clue-char { color:#7a1428; background: rgba(212,175,55,.34); text-shadow: 0 0 8px rgba(212,175,55,.7); border-bottom: 1.5px solid #7a1428; }
+    @keyframes clueShimmer { 0%,100% { transform:scale(1); filter:brightness(1); } 50% { transform:scale(1.12); filter:brightness(1.25); } }
+
+    /* PARCHMENT */
+    .parchment-paper {
+      position:relative; background-color:#f5efe6;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(255,251,245,.65) 0%, rgba(216,193,162,.55) 100%),
+        repeating-linear-gradient(transparent 0px, transparent 29px, rgba(89,13,34,.14) 30px);
+      color:#24090e; border:1.5px solid #d4af37;
+      box-shadow: inset 0 0 38px rgba(122,78,42,.28), 0 16px 40px rgba(0,0,0,.75);
+    }
+    .parchment-paper::before {
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(120,70,30,.15) 0, transparent 25%),
+        radial-gradient(circle at 100% 100%, rgba(120,70,30,.18) 0, transparent 30%);
+    }
+
+    /* VINYL */
+    .vinyl-disc {
+      width:175px; height:175px; border-radius:50%;
+      background: repeating-radial-gradient(circle at center, #120e0f 0px, #120e0f 3px, #221a1c 4px, #120e0f 5px);
+      border:3px solid #2b2124;
+      box-shadow: 0 12px 30px rgba(0,0,0,.8), 0 0 0 1px rgba(212,175,55,.35);
+      display:flex; align-items:center; justify-content:center; position:relative; transition: transform .6s ease;
+    }
+    .vinyl-disc.spinning { animation: spinVinyl 6s linear infinite; }
+    .vinyl-sheen { position:absolute; inset:0; border-radius:50%; background: conic-gradient(from 45deg, transparent 0deg, rgba(255,255,255,.09) 35deg, transparent 75deg, transparent 180deg, rgba(255,255,255,.08) 215deg, transparent 255deg); pointer-events:none; }
+    .vinyl-label { width:64px; height:64px; border-radius:50%; background: radial-gradient(circle,#7a1428 0%,#590d22 100%); border:2px solid #d4af37; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; z-index:2; }
+    .vinyl-spindle { width:10px; height:10px; border-radius:50%; background:#0d090a; border:1.5px solid #e8c96b; margin-top:2px; }
+    .tonearm { position:absolute; top:8px; right:12px; width:68px; height:6px; background: linear-gradient(90deg,#9c7d22,#e8c96b); border-radius:9999px; transform-origin:right center; transform: rotate(-32deg); transition: transform .6s cubic-bezier(.22,1,.36,1); box-shadow: 0 4px 10px rgba(0,0,0,.7); z-index:5; }
+    .tonearm.playing { transform: rotate(-12deg); }
+    @keyframes spinVinyl { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+    /* WAVE BARS */
+    .wave-bar { width:4px; height:12px; border-radius:9999px; background: linear-gradient(180deg,#e8c96b,#7a1428); transition: height .12s ease; }
+    .wave-active .wave-bar { animation: soundWave .9s ease-in-out infinite alternate; }
+    .wave-active .wave-bar:nth-child(2n){ animation-delay:.15s; } .wave-active .wave-bar:nth-child(3n){ animation-delay:.32s; } .wave-active .wave-bar:nth-child(4n){ animation-delay:.48s; }
+    @keyframes soundWave { 0%{height:8px;} 100%{height:34px;} }
+
+    /* SCRATCH */
+    .scratch-wrapper { position:relative; width:100%; max-width:360px; aspect-ratio:4/3; margin:0 auto; border-radius:14px; overflow:hidden; border:1.5px solid #d4af37; box-shadow: 0 12px 28px rgba(0,0,0,.75); user-select:none; touch-action:none; }
+    #scratchCanvas { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; z-index:10; }
+
+    /* TICKET */
+    .vip-ticket { position:relative; background: linear-gradient(135deg,#f5efe6 0%,#eadbc8 100%); color:#24090e; border:2px solid #d4af37; border-radius:16px; box-shadow: 0 14px 32px rgba(0,0,0,.75); }
+    .vip-ticket::before, .vip-ticket::after { content:""; position:absolute; top:50%; width:24px; height:24px; border-radius:50%; background:#171012; border:1.5px solid #d4af37; transform: translateY(-50%); }
+    .vip-ticket::before { left:-14px; } .vip-ticket::after { right:-14px; }
+
+    /* BUTTONS */
+    .btn-gold { background: linear-gradient(135deg,#d4af37 0%,#e8c96b 50%,#b08b20 100%); color:#14080a; font-weight:700; box-shadow: 0 8px 22px rgba(212,175,55,.3); transition: transform .2s ease, box-shadow .2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(212,175,55,.45); }
+    .btn-gold:active { transform: scale(.97); }
+    .btn-wine { background: linear-gradient(135deg,#7a1428 0%,#590d22 100%); color:#f5efe6; border:1px solid rgba(212,175,55,.65); box-shadow: 0 8px 22px rgba(0,0,0,.6); transition: transform .2s ease, border-color .2s ease; }
+    .btn-wine:hover { transform: translateY(-2px); border-color:#e8c96b; }
+    .btn-wine:active { transform: scale(.97); }
+
+    /* POLAROID */
+    .polaroid { background:#f5efe6; padding:10px 10px 34px; border-radius:4px; box-shadow: 0 10px 25px rgba(0,0,0,.6), 0 0 0 1px rgba(212,175,55,.3); transition: transform .4s ease; }
+    .polaroid:nth-child(odd){ transform: rotate(-3deg); }
+    .polaroid:nth-child(even){ transform: rotate(2.5deg); }
+    .polaroid:hover { transform: rotate(0deg) scale(1.04); z-index:10; }
+    .polaroid img { width:100%; height:140px; object-fit:cover; border-radius:2px; }
+    .polaroid .cap { font-family:'Alex Brush',cursive; font-size:22px; color:#590d22; text-align:center; margin-top:8px; line-height:1; }
+
+    /* GIFT CARD */
+    .gift-card { background: linear-gradient(155deg, rgba(122,20,40,.35) 0%, rgba(13,9,10,.95) 100%); border:1px solid rgba(212,175,55,.4); border-radius:16px; transition: transform .3s ease, border-color .3s ease; }
+    .gift-card:hover { transform: translateY(-4px); border-color:#e8c96b; box-shadow: 0 12px 30px rgba(89,13,34,.5); }
+
+    /* TOAST */
+    .toast-show { opacity:1 !important; transform: translateY(0) !important; }
+
+    /* MOON TOGGLE */
+    #moonToggle { transition: transform .3s ease; }
+    #moonToggle:hover { transform: scale(1.1) rotate(10deg); }
+  </style>
+</head>
+<body class="antialiased selection:bg-wineDeep selection:text-ivoryParchment">
+
+  <canvas id="ambientDustCanvas"></canvas>
+  <canvas id="celebrationCanvas"></canvas>
+
+  <!-- TOAST -->
+  <div id="vintageToast" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none opacity-0 -translate-y-4 transition-all duration-500">
+    <div class="luxury-card rounded-2xl px-5 py-4 border border-goldAntique/80 shadow-2xl flex items-start gap-3.5">
+      <div id="toastIcon" class="w-9 h-9 rounded-full bg-wineDeep border border-goldAntique flex items-center justify-center shrink-0 mt-0.5"><span class="text-goldSoft text-sm">✨</span></div>
+      <div>
+        <p class="font-serifEditorial italic text-goldSoft text-lg font-semibold leading-tight">Un poquito de paciencia, mi amor…</p>
+        <p id="vintageToastMessage" class="text-xs sm:text-sm text-ivoryParchment/90 mt-1 leading-relaxed">Aún no, mi pequeña Gigi...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-8 text-center">
+    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full luxury-card text-[11px] uppercase tracking-[0.24em] text-goldSoft mb-5">
+      <span>Cusco</span><span class="text-goldAntique">✦</span><span>Diciembre 2026</span><span class="text-goldAntique">✦</span><span>Azhángaro</span>
+    </div>
+    <h1 class="font-serifEditorial text-4xl sm:text-5xl md:text-6xl font-bold leading-tight gold-gradient-text mb-3">24 Días Contigo, Mi Pequeña Gigi</h1>
+    <p class="font-serifEditorial italic text-xl sm:text-2xl text-goldSoft/95 mb-4">Del 1 al 24 de diciembre • Rumbo a nuestro segundo 24</p>
+    <p class="text-sm sm:text-base text-ivoryParchment/80 max-w-2xl mx-auto leading-relaxed mb-6">
+      Cada día guarda un pedacito de mí para acompañarte a la distancia: videos, audios, canciones, recuerdos y <span class="text-goldSoft font-medium">9 pistas doradas</span> que abren un secreto final.
+    </p>
+
+    <!-- CONTADOR EN VIVO -->
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full luxury-card text-xs sm:text-sm text-goldSoft mb-6">
+      <span>💞</span>
+      <span class="text-ivoryParchment/75">Juntos desde hace</span>
+      <span id="liveTogether" class="font-serifEditorial font-bold text-goldSoft tracking-wide">—</span>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-3xl mx-auto mb-6">
+      <div class="luxury-card rounded-xl p-3 text-center"><div id="statDaysTogether" class="font-serifEditorial text-2xl font-bold text-goldSoft">—</div><div class="text-[10px] uppercase tracking-widest text-ivoryParchment/65 mt-0.5">Días juntos</div></div>
+      <div class="luxury-card rounded-xl p-3 text-center"><div id="statNext24" class="font-serifEditorial text-2xl font-bold text-goldSoft">—</div><div class="text-[10px] uppercase tracking-widest text-ivoryParchment/65 mt-0.5">Días al próximo 24</div></div>
+      <div class="luxury-card rounded-xl p-3 text-center"><div id="statOpened" class="font-serifEditorial text-2xl font-bold text-goldSoft">0/24</div><div class="text-[10px] uppercase tracking-widest text-ivoryParchment/65 mt-0.5">Sobres abiertos</div></div>
+      <div class="luxury-card rounded-xl p-3 text-center"><div id="statClues" class="font-serifEditorial text-2xl font-bold text-goldSoft">0/9</div><div class="text-[10px] uppercase tracking-widest text-ivoryParchment/65 mt-0.5">Pistas halladas</div></div>
+    </div>
+
+    <div class="luxury-card rounded-2xl p-4 sm:p-6 max-w-3xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+        <div class="text-left">
+          <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-ivoryParchment/75 mb-2">
+            <span>Progreso del Calendario</span><span id="openedCounterText" class="text-goldSoft font-semibold">0 / 24</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-obsidian border border-goldAntique/30 overflow-hidden">
+            <div id="openedProgressBar" class="h-full rounded-full bg-gradient-to-r from-wineDeep via-wineRich to-goldAntique transition-all duration-700" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="text-left sm:border-l sm:border-goldAntique/25 sm:pl-5">
+          <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-ivoryParchment/75 mb-2">
+            <span>Pistas de La Escondita</span><span id="cluesCounterText" class="text-goldSoft font-semibold">0 / 9</span>
+          </div>
+          <div id="clueSlotsContainer" class="flex items-center justify-between gap-1.5"></div>
+        </div>
+      </div>
+      <div id="creatorModeBanner" class="hidden mt-4 pt-3 border-t border-goldAntique/25 text-xs text-goldSoft flex items-center justify-center gap-2">
+        <span>🔓</span><span><strong>Modo Creador Activo:</strong> todas las fechas desbloqueadas.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="gold-divider max-w-3xl mx-auto my-2"></div>
+
+  <!-- GRID -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <div id="adventGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5" aria-label="Calendario de Adviento de 24 días"></div>
+  </main>
+
+  <!-- MENSAJE SORPRESA -->
+  <section class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-6">
+    <div class="luxury-card rounded-2xl p-5 sm:p-7 text-center border-goldAntique/50">
+      <span class="text-[10px] uppercase tracking-[0.28em] text-goldAntique font-semibold">✨ Mensaje Sorpresa ✨</span>
+      <h3 class="font-serifEditorial text-2xl sm:text-3xl font-bold text-ivoryParchment mt-1 mb-3">Un piropo al azar para tu día</h3>
+      <p id="surpriseMessage" class="font-serifEditorial italic text-lg sm:text-xl text-goldSoft/95 min-h-[70px] leading-relaxed transition-opacity duration-300">
+        Toca el botón y deja que el universo te diga lo mucho que te amo…
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-4">
+        <button onclick="showSurprise()" class="btn-gold px-6 py-2.5 rounded-full text-sm tracking-widest uppercase cursor-pointer">Sorpréndeme 🌹</button>
+        <button onclick="showRandomLetter()" class="btn-wine px-6 py-2.5 rounded-full text-sm tracking-widest uppercase cursor-pointer">Carta al azar 💌</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYLIST -->
+  <section class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-6">
+    <div class="luxury-card rounded-2xl p-5 sm:p-7 border-goldAntique/50">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-wineDeep border border-goldAntique flex items-center justify-center text-goldSoft text-lg">🎵</div>
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.28em] text-goldAntique font-semibold">Nuestra Playlist</span>
+          <h3 class="font-serifEditorial text-2xl font-bold text-ivoryParchment leading-tight">Canciones que me recuerdan a ti</h3>
+        </div>
+      </div>
+      <p class="text-sm text-ivoryParchment/75 mb-4">Te amo más que a nada en el mundo y quiero que lo sepas siempre, quiero que cada canción que escuchemos juntos sea un recordatorio de lo especial que eres para mí y del infinito amor que siento por ti hoy y siempre mi dulce Gigi :3</p>
+      <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/0e4weg41Na451YNu5Qc6vj?utm_source=generator&si=0ccbfdc913f84726" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- GALERÍA POLAROID -->
+  <section class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-6">
+    <div class="text-center mb-5">
+      <span class="text-[10px] uppercase tracking-[0.28em] text-goldAntique font-semibold">Nuestros Recuerdos</span>
+      <h2 class="font-serifEditorial text-3xl sm:text-4xl font-bold gold-gradient-text mt-1">Galería Polaroid</h2>
+      <p class="font-serifEditorial italic text-base text-ivoryParchment/75">A continuación encontrarás algunas fotos de nuestros momentos más especiales juntos, como nuestra primera salida juntos, nuestro primer beso (en foto xd), encontrarás a una chica muy hermosa littt (será mi esposa dentro de unos años aún no lo sabe sjksjsk), cómo se veía el cielo el día que hicimos click, entre otras fotos. Nos falta tener muchas más fotos juntos, mi amor :3</p>
+    </div>
+    <div id="polaroidGallery" class="grid grid-cols-2 sm:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- CAJA DE REGALOS -->
+  <section class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <div class="text-center mb-6">
+      <span class="text-[10px] uppercase tracking-[0.28em] text-goldAntique font-semibold">Caja de Regalos Virtuales</span>
+      <h2 class="font-serifEditorial text-3xl sm:text-4xl font-bold gold-gradient-text mt-1">Tus vales canjeables</h2>
+      <p class="font-serifEditorial italic text-base text-ivoryParchment/75 max-w-xl mx-auto">Cada tarjeta es un regalo real que puedes canjearme por WhatsApp cuando quieras. Sin fecha de caducidad, sin letra chiquita. ❤️</p>
+    </div>
+    <div id="giftBoxGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- BUZÓN DE DESEOS -->
+  <section class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 py-8">
+    <div class="luxury-card rounded-2xl p-6 sm:p-8 border-goldAntique/55 text-center">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-wineDeep border border-goldAntique flex items-center justify-center text-2xl">💌</div>
+      <h3 class="font-serifEditorial text-2xl sm:text-3xl font-bold text-ivoryParchment">Buzón de Deseos</h3>
+      <p class="text-sm text-ivoryParchment/75 mt-1 mb-4">Escríbeme algo bonito, un deseo, un plan o simplemente que me extrañas. Me llegará directo por WhatsApp.</p>
+      <textarea id="wishBoxInput" rows="3" placeholder="Holi Renzo, hoy quiero decirte que…" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-goldAntique/40 text-ivoryParchment placeholder:text-ivoryParchment/35 focus:outline-none focus:border-goldAntique text-sm resize-none"></textarea>
+      <button onclick="sendWishToWhatsApp()" class="btn-wine mt-3 px-6 py-2.5 rounded-full text-sm tracking-widest uppercase cursor-pointer">Enviar a WhatsApp ✉️</button>
+    </div>
+  </section>
+
+  <div class="gold-divider max-w-3xl mx-auto my-4"></div>
+
+  <!-- BÓVEDA SECRETA -->
+  <section class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <div class="luxury-card rounded-3xl p-6 sm:p-10 border-goldAntique/55 relative overflow-hidden">
+      <div class="absolute top-3 left-3 w-6 h-6 border-t border-l border-goldAntique/50 rounded-tl-lg pointer-events-none"></div>
+      <div class="absolute top-3 right-3 w-6 h-6 border-t border-r border-goldAntique/50 rounded-tr-lg pointer-events-none"></div>
+      <div class="absolute bottom-3 left-3 w-6 h-6 border-b border-l border-goldAntique/50 rounded-bl-lg pointer-events-none"></div>
+      <div class="absolute bottom-3 right-3 w-6 h-6 border-b border-r border-goldAntique/50 rounded-br-lg pointer-events-none"></div>
+
+      <div id="vaultLockedView" class="text-center max-w-xl mx-auto">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-wineDeep/80 border-2 border-goldAntique flex items-center justify-center shadow-[0_0_25px_rgba(212,175,55,.28)]">
+          <svg class="w-7 h-7 text-goldSoft" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.26em] text-goldAntique font-semibold">Nivel Secreto • La Escondita</span>
+        <h2 class="font-serifEditorial text-3xl sm:text-4xl font-bold text-ivoryParchment mt-1 mb-3">La Bóveda Secreta</h2>
+        <p class="text-sm sm:text-base text-ivoryParchment/80 leading-relaxed mb-6">
+          En <strong class="text-goldSoft">9 sobres</strong> (días <span class="text-goldSoft">2, 4, 7, 10, 13, 16, 19, 21 y 24</span>) se esconden letras doradas. Únelas en orden para abrir nuestro epílogo del <span class="text-goldSoft">25 al 31 de diciembre</span>.
+        </p>
+        <div class="mb-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-obsidian/90 border border-goldAntique/30 text-xs text-ivoryParchment/80">
+          <span>Pistas recolectadas:</span>
+          <span id="vaultCollectedPreview" class="font-serifEditorial text-base tracking-[0.25em] text-goldSoft font-bold">_ _ _ _ _ _ _ _ _</span>
+        </div>
+        <form onsubmit="attemptUnlockVault(event)" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
+          <input type="text" id="secretKeyInput" maxlength="15" placeholder="Escribe la clave secreta..." autocomplete="off" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-goldAntique/45 text-center font-serifEditorial text-xl tracking-[0.22em] uppercase text-goldSoft placeholder:text-ivoryParchment/35 placeholder:tracking-normal placeholder:font-sansBody placeholder:text-sm focus:outline-none focus:border-goldAntique" />
+          <button type="submit" class="btn-gold w-full sm:w-auto px-6 py-3.5 rounded-xl font-serifEditorial text-lg tracking-wide cursor-pointer shrink-0">Abrir Bóveda 🗝️</button>
+        </form>
+        <p id="vaultErrorMsg" class="hidden text-xs text-rose-300 mt-3 font-medium">Esa aún no es la clave exacta, mi pequeña Gigi. Revisa las letras doradas en los sobres 2, 4, 7, 10, 13, 16, 19, 21 y 24 ✨</p>
+      </div>
+
+      <div id="vaultUnlockedView" class="hidden">
+        <div class="text-center mb-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-wineDeep border border-goldAntique text-goldSoft text-xs uppercase tracking-[0.22em] mb-2">🔓 Bóveda Desbloqueada • Clave: SIEMPRE24</span>
+          <h2 class="font-serifEditorial text-3xl sm:text-5xl font-bold gold-gradient-text">Epílogo Secreto: Del 25 al 31 de Diciembre</h2>
+          <p class="font-serifEditorial italic text-xl text-ivoryParchment/90 mt-2 max-w-xl mx-auto">"Porque nuestra historia no termina el 24… apenas empieza nuestro camino hacia el 2027."</p>
+        </div>
+        <div class="rounded-2xl bg-obsidian/90 border border-goldAntique/45 p-5 sm:p-6 mb-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs uppercase tracking-[0.2em] text-goldSoft font-semibold">🎥 Mensaje Final de Año Nuevo</span>
+            <span class="text-xs text-ivoryParchment/60">Para ver juntos</span>
+          </div>
+          <div class="relative rounded-xl overflow-hidden bg-velvetDark border border-goldAntique/30 aspect-video" id="epilogueVideoContainer"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-wineDeep/30 border border-goldAntique/40 p-5 sm:p-6">
+            <span class="text-xs uppercase tracking-[0.2em] text-goldAntique font-semibold block mb-2">✦ Esencia de Mis 100 Razones</span>
+            <h3 class="font-serifEditorial text-2xl font-bold text-goldSoft mb-3">Por qué te elijo tres millones de veces</h3>
+            <ul class="space-y-2.5 text-sm text-ivoryParchment/90 leading-relaxed max-h-[520px] overflow-y-auto pr-2">
+              <li>• <strong class="text-goldSoft">Razón #1:</strong> Eres mi pensamiento favorito en todo el día; apenas abro los ojos en la mañana, lo primero que aparece en mi mente eres tú.</li>
+              <li>• <strong class="text-goldSoft">Razón #2:</strong> Te agradezco por existir, porque el simple hecho de que estés en este mundo hace que mi vida tenga un sentido completamente distinto.</li>
+              <li>• <strong class="text-goldSoft">Razón #3:</strong> Contigo a mi lado todo es muchísimo mejor; hasta el plan más sencillo o el día más pesado se vuelve increíble si lo comparto contigo.</li>
+              <li>• <strong class="text-goldSoft">Razón #4:</strong> Te elijo tres millones de veces hoy y para siempre, sin dudarlo ni un segundo, porque sé que no hay nadie más con quien quiera caminar.</li>
+              <li>• <strong class="text-goldSoft">Razón #5:</strong> Me encantas, me fascinas, me derrito y muero por ti, siempre; cada detalle tuyo me tiene completamente loco.</li>
+              <li>• <strong class="text-goldSoft">Razón #6:</strong> Tu sonrisa es mi sol, tiene esa capacidad mágica de iluminar cualquier momento y cambiarme el ánimo al instante.</li>
+              <li>• <strong class="text-goldSoft">Razón #7:</strong> Pienso en ti a cada rato, cada segundo, las 24 horas de los 7 días de la semana; estás presente en todo lo que hago.</li>
+              <li>• <strong class="text-goldSoft">Razón #8:</strong> Me haces muy feliz, con una felicidad real, tranquila y bonita que nunca antes había sentido por nadie.</li>
+              <li>• <strong class="text-goldSoft">Razón #9:</strong> Abrazarte es mi lugar favorito en el mundo y es mi lugar seguro también; cuando te tengo cerca siento que nada malo puede pasar.</li>
+              <li>• <strong class="text-goldSoft">Razón #10:</strong> Eres mi calma y mi paz en medio de todo el ruido, las preocupaciones y el estrés del día a día.</li>
+              <li>• <strong class="text-goldSoft">Razón #11:</strong> Mi día comienza, mejora y termina contigo, porque pensar en ti o hablar contigo es siempre el mejor momento de mi jornada.</li>
+              <li>• <strong class="text-goldSoft">Razón #12:</strong> Tu voz es mi melodía favorita; podría escucharte hablar horas y horas de cualquier cosa y jamás me aburriría.</li>
+              <li>• <strong class="text-goldSoft">Razón #13:</strong> Te extraño más de lo que muchas veces te digo o expreso, incluso cuando hace poquito que nos despedimos o colgamos una llamada.</li>
+              <li>• <strong class="text-goldSoft">Razón #14:</strong> Eres todo lo bonito que me ocurre en mi día a día, la mejor noticia y la razón por la que siempre ando con una sonrisa.</li>
+              <li>• <strong class="text-goldSoft">Razón #15:</strong> Gracias por amarme y aceptarme así como soy, con mi intensidad, mis ocurrencias y todo lo que llevo dentro.</li>
+              <li>• <strong class="text-goldSoft">Razón #16:</strong> Contigo quiero aprender todo, descubrir cosas nuevas, equivocarme, crecer y construir nuestra propia historia paso a paso.</li>
+              <li>• <strong class="text-goldSoft">Razón #17:</strong> Quiero hacer todo, toditooo contigo: viajar, reír, cocinar, pintar, conversar hasta la madrugada y cumplir cada sueño juntos.</li>
+              <li>• <strong class="text-goldSoft">Razón #18:</strong> Me haces sentir especial de una forma única, como si de verdad fuera importante para alguien con toda el alma.</li>
+              <li>• <strong class="text-goldSoft">Razón #19:</strong> Nunca me canso ni me cansaré de ti, porque cada día encuentro algo nuevo en ti que me enamora todavía más.</li>
+              <li>• <strong class="text-goldSoft">Razón #20:</strong> Tienes mi corazón, mi alma y mi ser en tus manos; puedes hacer lo que quieras conmigo porque yo te pertenezco y soy completamente tuyo.</li>
+              <li>• <strong class="text-goldSoft">Razón #21:</strong> Eres magia pura, lit, tienes una vibra y una esencia que no se parece a la de ninguna otra persona.</li>
+              <li>• <strong class="text-goldSoft">Razón #22:</strong> Tu amor me sana y cura heridas que tú no causaste, devolviéndome la confianza y las ganas de entregarlo todo sin miedo.</li>
+              <li>• <strong class="text-goldSoft">Razón #23:</strong> Siempre pienso en ti con cariño, con ternura y con unas ganas inmensas de cuidarte y verte bien.</li>
+              <li>• <strong class="text-goldSoft">Razón #24:</strong> Eres mi persona favorita hoy, mañana y siempre; no importa qué pase, siempre vas a ser tú.</li>
+              <li>• <strong class="text-goldSoft">Razón #25:</strong> Qué suerte la mía conocerte y tenerte, coincidir contigo en esta vida cuando menos lo esperaba y encontrarlo todo en ti.</li>
+              <li>• <strong class="text-goldSoft">Razón #26:</strong> Gracias por ser tan tú, tan auténtica, lit, sin filtros ni poses, tal cual eres cuando estás conmigo.</li>
+              <li>• <strong class="text-goldSoft">Razón #27:</strong> Te abrazo con el alma y con todo mi ser, incluso en los momentos en los que la distancia no nos deja tenernos frente a frente.</li>
+              <li>• <strong class="text-goldSoft">Razón #28:</strong> Te amo en cada detalle que pienso y digo, en cada mensaje, en cada recuerdo y en cada plan que imagino a tu lado.</li>
+              <li>• <strong class="text-goldSoft">Razón #29:</strong> Eres mi luz en días oscuros; cuando algo sale mal o me siento cansado, basta acordarme de ti para volver a agarrar fuerza.</li>
+              <li>• <strong class="text-goldSoft">Razón #30:</strong> Te admiro mucho y estoy muy orgulloso de ti, de tu fuerza, de tu corazón y de la mujer increíble que eres.</li>
+              <li>• <strong class="text-goldSoft">Razón #31:</strong> Tu lado cursi me vuelve mucho más loco aún y me derrite por completo; me encanta cuando te pones tierna conmigo.</li>
+              <li>• <strong class="text-goldSoft">Razón #32:</strong> Siempre estoy contigo aunque no lo diga ni estemos en el mismo espacio; mi mente y mi corazón siempre te acompañan.</li>
+              <li>• <strong class="text-goldSoft">Razón #33:</strong> Tu amor me da paz, esa tranquilidad de saber que estoy exactamente donde quiero estar.</li>
+              <li>• <strong class="text-goldSoft">Razón #34:</strong> Me haces sentir en casa cada vez que estoy contigo, porque mi hogar no es un lugar físico, eres tú.</li>
+              <li>• <strong class="text-goldSoft">Razón #35:</strong> Eres mi mejor historia y el cuento de hadas que le contaré a nuestros hijos cada noche al acostarnos, desde el día en que hicimos click.</li>
+              <li>• <strong class="text-goldSoft">Razón #36:</strong> Te quiero y amo como nunca jamás quise o querré a nadie; lo que siento por ti rompió cualquier límite que yo conocía.</li>
+              <li>• <strong class="text-goldSoft">Razón #37:</strong> Me haces bien sin nada de esfuerzo, simplemente siendo tú y regalándome tu tiempo y tu cariño.</li>
+              <li>• <strong class="text-goldSoft">Razón #38:</strong> Amarte es mi parte favorita del día, lo que más disfruto y lo que le da sentido a todo lo demás.</li>
+              <li>• <strong class="text-goldSoft">Razón #39:</strong> Estoy muy, muy, muy, muy, muy orgulloso de ti, y nunca me voy a cansar de recordártelo cada vez que lo necesites.</li>
+              <li>• <strong class="text-goldSoft">Razón #40:</strong> Eres el abrazo que siempre quiero y voy a desear en las buenas, en las malas y en cualquier momento de mi vida.</li>
+              <li>• <strong class="text-goldSoft">Razón #41:</strong> Tus miradas y tus ojitos me dan calma; cuando me miras así, siento que el mundo entero se detiene.</li>
+              <li>• <strong class="text-goldSoft">Razón #42:</strong> Te pienso más de lo que imaginas o crees; si supieras cuántas veces al día se me cruza tu nombre por la cabeza, no lo creerías.</li>
+              <li>• <strong class="text-goldSoft">Razón #43:</strong> Tu amor es un regalo de Dios, de la vida y del destino, algo que cuido como el tesoro más grande que tengo.</li>
+              <li>• <strong class="text-goldSoft">Razón #44:</strong> Gracias por soportarme, tenerme paciencia y no soltarme nunca, incluso en mis días más intensos o complicados.</li>
+              <li>• <strong class="text-goldSoft">Razón #45:</strong> Eres mi refugio bonito, el lugar al que siempre quiero volver cuando necesito paz y amor de verdad.</li>
+              <li>• <strong class="text-goldSoft">Razón #46:</strong> Amo lo que somos y nuestra conexión, esa química tan nuestra que se sintió desde la primera mirada.</li>
+              <li>• <strong class="text-goldSoft">Razón #47:</strong> Me haces sentir seguro, tranquilo y confiado de que lo nuestro vale cada esfuerzo y cada kilómetro.</li>
+              <li>• <strong class="text-goldSoft">Razón #48:</strong> Te quiero cerquita, siempreeeee, pegadita a mí para poder consentirte y cuidarte como te mereces.</li>
+              <li>• <strong class="text-goldSoft">Razón #49:</strong> Eres todo lo que pedí en cada oración, en cada vela de cumpleaños, en cada hora espejo, en todo litttt, hasta en cada vela que le prendía a Dios.</li>
+              <li>• <strong class="text-goldSoft">Razón #50:</strong> Tu presencia me hace bien; basta saber que estás ahí para sentir que todo está en orden.</li>
+              <li>• <strong class="text-goldSoft">Razón #51:</strong> Me haces sentir suficiente tal como soy, sin tener que fingir nada para ganarme tu cariño.</li>
+              <li>• <strong class="text-goldSoft">Razón #52:</strong> Eres poesía en mis días grises, la parte más bonita y artística de toda mi vida.</li>
+              <li>• <strong class="text-goldSoft">Razón #53:</strong> Nunca dejo de extrañarte; apenas te vas o nos despedimos, ya estoy contando las horas para volver a verte.</li>
+              <li>• <strong class="text-goldSoft">Razón #54:</strong> Me gustas incluso cuando no haces nada y solo sonríes o me sacas la lengua :p, porque hasta tus gestos más chiquitos me enamoran.</li>
+              <li>• <strong class="text-goldSoft">Razón #55:</strong> Contigo lo quiero todooo, pero todooo de verdad, y muestra de ello es el anillo de promesa que llevas puesto como símbolo de mi compromiso.</li>
+              <li>• <strong class="text-goldSoft">Razón #56:</strong> Te amo suave, bonito y profundo, con un amor maduro que quiere construir un futuro real contigo.</li>
+              <li>• <strong class="text-goldSoft">Razón #57:</strong> Eres la mejor decisión de mi vida; elegirte a ti y luchar por nosotros es lo más acertado que he hecho jamás.</li>
+              <li>• <strong class="text-goldSoft">Razón #58:</strong> Me haces reír con el corazón, con esa risa sincera que solo sale cuando estás con tu alma gemela.</li>
+              <li>• <strong class="text-goldSoft">Razón #59:</strong> Eres mi lugar seguro, donde puedo ser completamente vulnerable sabiendo que me vas a cuidar.</li>
+              <li>• <strong class="text-goldSoft">Razón #60:</strong> Me enamoras con tu forma de ser, con tu dulzura, tu carácter y esa manera tan tuya de ver la vida.</li>
+              <li>• <strong class="text-goldSoft">Razón #61:</strong> No hay nadie como tú; podrías buscar en todo el mundo y jamás encontraría a alguien que se te acerque siquiera.</li>
+              <li>• <strong class="text-goldSoft">Razón #62:</strong> Gracias por amarme de una forma tan bonita, tan limpia y tan sincera.</li>
+              <li>• <strong class="text-goldSoft">Razón #63:</strong> Eres la paz que no sabía que necesitaba hasta que llegaste y ordenaste todo dentro de mí.</li>
+              <li>• <strong class="text-goldSoft">Razón #64:</strong> Me haces sentir vivo; antes de ti los días pasaban en piloto automático, pero contigo cada segundo se siente intenso y real.</li>
+              <li>• <strong class="text-goldSoft">Razón #65:</strong> Tu risa es mi favorita; escuchar cómo te ríes es literalmente música para mis oídos.</li>
+              <li>• <strong class="text-goldSoft">Razón #66:</strong> Eres mi pedacito de cielo aquí en la tierra, mi pequeña Gigi.</li>
+              <li>• <strong class="text-goldSoft">Razón #67:</strong> Cada día te quiero muchisisísimo más; pensé que ya estaba en el tope, pero cada mañana me demuestras que se puede amar todavía más.</li>
+              <li>• <strong class="text-goldSoft">Razón #68:</strong> Me haces sentir completo, como esa pieza exacta que encaja perfecto sin forzar absolutamente nada.</li>
+              <li>• <strong class="text-goldSoft">Razón #69:</strong> Eres el amor que elegí cuidar todos los días de mi vida, con hechos, con detalles y con lealtad.</li>
+              <li>• <strong class="text-goldSoft">Razón #70:</strong> Tu cariño me abraza incluso a la distancia; aunque estemos lejos, siento tu amor acompañándome a cada paso.</li>
+              <li>• <strong class="text-goldSoft">Razón #71:</strong> Eres más de lo que soñé y pedí; superaste cualquier idea que yo tenía sobre lo que era amar a alguien.</li>
+              <li>• <strong class="text-goldSoft">Razón #72:</strong> Gracias por hacerme sentir amado de verdad, sin dudas y con el corazón en la mano.</li>
+              <li>• <strong class="text-goldSoft">Razón #73:</strong> Te amo sin prisa pero sin pausa, disfrutando cada etapa contigo y construyendo algo eterno.</li>
+              <li>• <strong class="text-goldSoft">Razón #74:</strong> Eres mi motivación diaria para ser mejor hombre, mejor profesional y mejor pareja cada día.</li>
+              <li>• <strong class="text-goldSoft">Razón #75:</strong> Me haces creer en el amor bonito, en ese amor de película que sí existe cuando encuentras a la persona indicada.</li>
+              <li>• <strong class="text-goldSoft">Razón #76:</strong> Eres mi alegría favorita, el motivo principal por el que me levanto con ganas todos los días.</li>
+              <li>• <strong class="text-goldSoft">Razón #77:</strong> Qué hermoso fue coincidir contigo, cruzar nuestros caminos y darnos cuenta de que estábamos hechos el uno para el otro.</li>
+              <li>• <strong class="text-goldSoft">Razón #78:</strong> Te pienso y sonrío automáticamente, sin darme cuenta, en cualquier lugar donde esté.</li>
+              <li>• <strong class="text-goldSoft">Razón #79:</strong> Eres ternura en forma de persona; tienes un corazón tan noble que dan ganas de protegerte del mundo entero.</li>
+              <li>• <strong class="text-goldSoft">Razón #80:</strong> Amo cómo me haces sentir cuando hablamos, cuando nos miramos y cuando estamos juntos.</li>
+              <li>• <strong class="text-goldSoft">Razón #81:</strong> Te abrazo con el corazón en cada mensaje de buenas noches y en cada pensamiento que te dedico.</li>
+              <li>• <strong class="text-goldSoft">Razón #82:</strong> Eres mi mejor suerte; siento que me gané la lotería el día en que nuestros ojos hicieron click.</li>
+              <li>• <strong class="text-goldSoft">Razón #83:</strong> Estoy agradecido por ti, por tu vida, por tu familia y por permitirme ser parte de tu mundo.</li>
+              <li>• <strong class="text-goldSoft">Razón #84:</strong> Eres mi princesa favorita, te escapaste de Disney JAKDJAKSJAJ, y yo feliz de ser quien te cuide y te consienta.</li>
+              <li>• <strong class="text-goldSoft">Razón #85:</strong> Vivo y muero por ti, con una entrega total que no pienso esconder jamás.</li>
+              <li>• <strong class="text-goldSoft">Razón #86:</strong> Gracias por estar en mi vida, en mis proyectos, en mis locuras y en cada paso que doy.</li>
+              <li>• <strong class="text-goldSoft">Razón #87:</strong> Me gustas sin razón y con todas las razones del mundo al mismo tiempo.</li>
+              <li>• <strong class="text-goldSoft">Razón #88:</strong> Eres donde quiero quedarme por y para siempre; no quiero ningún otro destino si no es a tu lado.</li>
+              <li>• <strong class="text-goldSoft">Razón #89:</strong> Me haces sentir afortunado y bendecido cada día por poder llamarte mi enamorada.</li>
+              <li>• <strong class="text-goldSoft">Razón #90:</strong> Eres mi presente más bonito e importante, y la base de todo el futuro que quiero construir.</li>
+              <li>• <strong class="text-goldSoft">Razón #91:</strong> No necesito más, solo a ti; teniéndote a ti siento que ya lo tengo absolutamente todo.</li>
+              <li>• <strong class="text-goldSoft">Razón #92:</strong> Eres paz, luz y amor concentrados en una sola personita hermosa.</li>
+              <li>• <strong class="text-goldSoft">Razón #93:</strong> Me haces creer en los milagros, porque encontrarte exactamente cuando más te necesitaba fue uno.</li>
+              <li>• <strong class="text-goldSoft">Razón #94:</strong> Tu amor me abraza desde dentro y me llena de una fuerza que antes no conocía.</li>
+              <li>• <strong class="text-goldSoft">Razón #95:</strong> Eres el latido más bonito de mi corazón, el motor que lo mantiene latiendo feliz.</li>
+              <li>• <strong class="text-goldSoft">Razón #96:</strong> Qué bonito es amarte, cuidarte y demostrarte todos los días cuánto vales para mí.</li>
+              <li>• <strong class="text-goldSoft">Razón #97:</strong> Te amo con todo lo que eres, con tus virtudes, tus manías, tus sueños y tu esencia entera.</li>
+              <li>• <strong class="text-goldSoft">Razón #98:</strong> Eres mi principio y mi siempre; porque ninguna medida de tiempo contigo será suficiente, así que empecemos con siempre.</li>
+              <li>• <strong class="text-goldSoft">Razón #99:</strong> Te elijo todos los días, hoy, mañana y dentro de cincuenta años, con la misma ilusión del primer día.</li>
+              <li>• <strong class="text-goldSoft">Razón #100:</strong> Y gracias, mi amor, por enseñarme a amar bonitoooo, de verdad y para toda la vida.</li>
+            </ul>
+            <p class="text-sm text-ivoryParchment/85 mt-4 italic">Esas son solo cien, mi pequeña Gigi, pero si me pusiera a contar todas las razones por las que te amo, nos quedaríamos aquí toda la vida. Te amo con toda mi alma, mi amorcito preciosa.</p>
+          </div>
+          <div class="parchment-paper rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.22em] text-wineDeep font-bold block mb-1">📜 Cápsula del Tiempo 2027</span>
+              <h3 class="font-serifEditorial text-2xl font-bold text-wineDeep mb-3">Nuestras Promesas para el Nuevo Año</h3>
+              <p class="font-serifEditorial text-lg leading-relaxed text-[#24090e]">
+                1. Seguir celebrando cada <strong class="text-wineDeep">24</strong> con la misma ilusión del primer día en el malecón.<br />
+                2. Volver a pintar juntos y llenar nuestra pared de recuerdos.<br />
+                3. Acortar cada kilómetro entre Cusco, Puno y Lima hasta despertar siempre juntos.
+              </p>
+            </div>
+            <p class="font-scriptSignature text-3xl text-wineDeep text-right mt-4">Siempre tuyo, Renzo ❤️</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 max-w-4xl mx-auto px-4 pt-4 pb-12 text-center">
+    <p class="font-scriptSignature text-3xl sm:text-4xl text-goldSoft mb-1">Con todo mi amor, Renzo</p>
+    <p class="text-[11px] uppercase tracking-[0.25em] text-ivoryParchment/45 mb-6">Hecho a medida para Gigi • Diciembre 2026</p>
+    <button type="button" id="creatorModeToggle" onclick="toggleCreatorMode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-velvetDark/80 border border-ivoryParchment/15 hover:border-goldAntique/50 text-[11px] text-ivoryParchment/45 hover:text-goldSoft transition cursor-pointer" title="Vista previa de todos los días">
+      <span id="creatorIcon">⚙️</span><span id="creatorLabel">Modo Creador (Vista Previa): OFF</span>
+    </button>
+  </footer>
+
+  <!-- BOTÓN MODO LUNA -->
+  <button id="moonToggle" onclick="toggleMoonMode()" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-wineDeep border border-goldAntique text-goldSoft flex items-center justify-center text-xl shadow-lg" title="Modo Luna">🌙</button>
+
+  <!-- MODAL DÍA -->
+  <div id="dayModal" role="dialog" aria-modal="true" aria-labelledby="modalDayTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto">
+    <div class="luxury-card relative w-full max-w-xl rounded-3xl p-5 sm:p-8 my-auto border border-goldAntique/60 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-goldAntique/25">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-wineDeep border border-goldAntique flex items-center justify-center font-serifEditorial font-bold text-goldSoft text-lg"><span id="modalDayNumber">1</span></div>
+          <div>
+            <span id="modalDayBadge" class="text-[10px] uppercase tracking-[0.22em] text-goldAntique font-semibold block">1 de Diciembre</span>
+            <h3 id="modalDayTitle" class="font-serifEditorial text-xl sm:text-2xl font-bold text-ivoryParchment leading-tight">Título del Día</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeDayModal()" aria-label="Cerrar" class="w-9 h-9 rounded-full bg-obsidian hover:bg-wineDeep border border-goldAntique/40 text-ivoryParchment flex items-center justify-center transition cursor-pointer shrink-0">✕</button>
+      </div>
+      <div id="modalDynamicContent" class="space-y-5"></div>
+      <div id="modalClueFooter" class="hidden mt-6 pt-4 border-t border-goldAntique/30 flex items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2 text-goldSoft"><span>🗝️</span><span>Este sobre contiene una pista de <strong>La Escondita</strong>.</span></div>
+        <span id="modalClueBadge" class="px-3 py-1 rounded-lg bg-wineDeep border border-goldAntique font-serifEditorial font-bold text-base text-goldSoft">S</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       CONFIG GLOBAL
+       ========================================================= */
+    const WHATSAPP_NUMBER = "51995877921";
+    const SECRET_PHRASE   = "SIEMPRE24";
+    const CLUE_DAYS_ORDER = [2, 4, 7, 10, 13, 16, 19, 21, 24];
+    const START_DATE = new Date("2026-10-24T01:20:00-05:00").getTime();
+
+    /* =========================================================
+       DATOS DE LOS 24 DÍAS
+       ========================================================= */
+    const ADVENT_DAYS = [
+      { day: 1, type: "video", typeLabel: "Video Frente a Cámara", title: "El Comienzo de Nuestro Diciembre",
+        videoType: "youtube", videoSrc: "", videoTitle: "Bienvenida a nuestros 24 días, mi pequeña Gigi",
+        text: "Holi, mi amor. Quise empezar este diciembre mirándote a través de esta pantalla para recordarte que cada día que pasa te quiero más. Abre un sobre cada día y guarda bien las pistas doradas que irás encontrando en el camino." },
+      { day: 2, type: "scratch", typeLabel: "Tarjeta Raspa y Gana", title: "Un Recuerdo Bajo el Cielo",
+        photoSrc: "", photoFallbackTitle: "Nuestro Primer Click en el Malecón", photoFallbackSubtitle: "Lima • 24 de Octubre", clue: "S",
+        textWithClue: "Desliza tu dedo sobre el oro para descubrir este momento. Desde esa tarde supe que <span class='secret-clue-char'>S</span>iempre iba a querer caminar a tu lado, sin importar la distancia." },
+      { day: 3, type: "audio", typeLabel: "Audio Nocturno • Estilo Crepúsculo", title: "Para Escuchar Antes de Dormir",
+        audioSrc: "", audioDuration: "01:24",
+        text: "Ponte tus audífonos, cierra los ojitos en Azángaro y escucha mi voz. Aunque hoy no pueda abrazarte físicamente, mi corazón está ahí contigo cuidando tus sueños." },
+      { day: 4, type: "vinyl", typeLabel: "Vinilo Giratorio & Canción", title: "La Melodía Que Me Lleva a Ti",
+        songTitle: "Photograph", songArtist: "Ed Sheeran • Inspiración de nuestra primera noche juntos en Lima en el malecón",
+        audioSrc: "https://res.cloudinary.com/i2cveatu/video/upload/v1795989425/Ed_Sheeran_-_Photograph_Official_Music_Video.mp3", clue: "I",
+        lyrics: "\"Loving can hurt, loving can hurt sometimes...\"",
+        textWithClue: "Cada vez que suena esta canción siento esa misma calma intensa de cuando nos miramos. <span class='secret-clue-char'>I</span>maginarte sonriendo hace que cualquier día pesado valga la pena." },
+      { day: 5, type: "letter", typeLabel: "Carta en Pergamino Vintage", title: "Lo Que Significas Para Mí",
+        salutation: "Mi pequeña Gigi:",
+        text: "A veces me quedo pensando en lo increíble que fue coincidir contigo cuando menos lo esperaba. Eres mi paz, mi lugar seguro y la prueba más bonita de que Dios escucha lo que pedimos con el corazón. No importa cuántos kilómetros haya entre Cusco y Azángaro: cada noche miro la misma luna que tú y le pido que te cuide hasta que pueda hacerlo yo en persona.",
+        signature: "Tuyo por completo, Renzo ❤️" },
+      { day: 6, type: "quiz", typeLabel: "Mini-Quiz de Nuestra Historia", title: "¿Qué Tanto Recuerdas de Nosotros?",
+        questions: [
+          { q: "¿Qué día exacto hicimos click por primera vez en el malecón de Lima?", options: ["14 de octubre", "24 de octubre", "24 de noviembre"], correct: 1 },
+          { q: "¿De qué color era el collar del Snoopy que te regalé?", options: ["Azul marino", "Dorado", "Rojo"], correct: 2 },
+          { q: "¿Cuáles son tus colores favoritos que estuvieron en tu ramo y en la nebulosa?", options: ["Vino y crema", "Rosa pastel y blanco", "Verde esmeralda y negro"], correct: 0 }
+        ],
+        rewardText: "¡Sabía que te acordabas de todo, mi amor! Te ganaste un beso extra en la frente y otro en los labios apenas nos veamos." },
+      { day: 7, type: "video", typeLabel: "Video Frente a Cámara", title: "Detrás de Cámaras: Nuestro Finde en Cusco",
+        videoType: "youtube", videoSrc: "", videoTitle: "Cómo escondí tu anillo y tu carta en la mochila", clue: "E",
+        textWithClue: "Quería contarte en video lo nervioso y feliz que estaba preparando todo entre los eucaliptos. <span class='secret-clue-char'>E</span>legirte como mi enamorada ha sido la mejor decisión de toda mi vida." },
+      { day: 8, type: "scratch", typeLabel: "Tarjeta Raspa y Gana", title: "Nuestros Lienzos Unidos", photoSrc: "",
+        photoFallbackTitle: "Dos Mitades Que Forman Un Solo Paisaje", photoFallbackSubtitle: "Picnic en los Eucaliptos • Cusco",
+        text: "Raspa la lámina dorada para revelar nuestro arte. Así como esos dos cuadros se unen en el borde, nuestras vidas encajaron sin forzar absolutamente nada." },
+      { day: 9, type: "audio", typeLabel: "Audio Nocturno • Estilo Crepúsculo", title: "Susurros Entre Montañas",
+        audioSrc: "", audioDuration: "01:45",
+        text: "Grabé este audio mirando la luna desde Cusco, pensando en que tú estás mirando esa misma luna desde Azángaro. Descansa bonito, mi enamorada hermosa." },
+      { day: 10, type: "letter", typeLabel: "Carta en Pergamino Vintage", title: "Sobre el Futuro Que Construimos",
+        salutation: "Para mi niña hermosa:", clue: "M",
+        textWithClue: "Sé que siempre dices que el futuro es incierto, pero yo creo que quien lucha por lo que ama lo construye. <span class='secret-clue-char'>M</span>i promesa contigo es caminar a tu lado en las buenas, en las difíciles y en cada aventura que venga. No quiero un futuro perfecto: te quiero a ti en mi futuro, con todos tus sueños, tus miedos y esa risa que me desarma.",
+        signature: "Con todo mi ser, Renzo" },
+      { day: 11, type: "vinyl", typeLabel: "Vinilo Giratorio & Canción", title: "Nuestra Vibra de Película",
+        songTitle: "The Idea of You (Acoustic)", songArtist: "Inspiración • La Idea de Ti",
+        audioSrc: "https://res.cloudinary.com/i2cveatu/video/upload/v1795991555/Closer_From_The_Idea_of_You.mp3", lyrics: "\"No me importa lo que diga el mundo; lo único que me importa es cómo me haces sentir...\"",
+        text: "Dale play al vinilo y deja que gire. Tú eres mi historia favorita, esa que supera cualquier película romántica que hayamos visto." },
+      { day: 12, type: "ticket", typeLabel: "Ticket VIP Canjeable", title: "Pase Especial de Mitad de Mes",
+        ticketTitle: "VALE POR CITA DE PELÍCULA + ANTOJO DULCE",
+        ticketSubtitle: "Válido para canjear hoy mismo en videollamada (incluye delivery sorpresa hasta donde estés).",
+        whatsappMsg: "¡Hola mi amor! Acabo de abrir el sobre del día 12 y quiero canjear mi Ticket VIP de película + antojo dulce ❤️🎬🍫" },
+      { day: 13, type: "video", typeLabel: "Video Frente a Cámara", title: "Cómo Llegaste a Mi Vida",
+        videoType: "youtube", videoSrc: "", videoTitle: "Por qué te amo y te elijo todos los días", clue: "P",
+        textWithClue: "Hoy quise grabarte este video especial explicándote cómo cambiaste mis días desde que llegaste. <span class='secret-clue-char'>P</span>ara mí eres magia pura, mi refugio y mi alegría favorita. Y sí, todavía me acuerdo del ramo que te mandé el viernes 13: ojalá hubiera podido dártelo en persona." },
+      { day: 14, type: "snoopy", typeLabel: "Guiño Especial • Snoopy", title: "Un Mensajero Muy Especial",
+        text: "Hoy Snoopy (con su collar rojo) pasó por aquí a entregarte esta carta vino y recordarte que eres la princesa más linda de todo el universo. ¡No olvides sonreír hoy!" },
+      { day: 15, type: "audio", typeLabel: "Audio Nocturno • Estilo Crepúsculo", title: "Cuando Te Extraño Más de la Cuenta",
+        audioSrc: "", audioDuration: "02:04",
+        text: "Hay noches en las que quisiera teletransportarme hasta Azángaro solo para abrazarte cinco minutos. Escucha este audio cuando sientas que me extrañas." },
+      { day: 16, type: "letter", typeLabel: "Carta en Pergamino Vintage", title: "Tu Risa y Tus Ojitos",
+        salutation: "Mi amorcito preciosa:", clue: "R",
+        textWithClue: "Me gustas incluso cuando no haces nada y solo sonríes o me sacas la lengua. <span class='secret-clue-char'>R</span>ecuerda siempre lo orgulloso que estoy de ti y de la mujer increíble que eres cada día. Quiero ser tu fan número uno, tu refugio en los días grises y tu compañero en cada sueño que persigas.",
+        signature: "Te adoro, Renzo" },
+      { day: 17, type: "vinyl", typeLabel: "Vinilo Giratorio & Canción", title: "A Thousand Years Contigo",
+        songTitle: "A Thousand Years", songArtist: "Christina Perri • Clásico Eterno",
+        audioSrc: "https://res.cloudinary.com/i2cveatu/video/upload/v1795991680/Christina_Perri_-_A_Thousand_Years_Official_Music_Video.mp3", lyrics: "\"I have loved you for a thousand years, I'll love you for a thousand more...\"",
+        text: "Te esperé tantos años sin saber tu nombre, hasta que el 24 de octubre por fin te encontré. Y te volvería a esperar mil años más." },
+      { day: 18, type: "quiz", typeLabel: "Mini-Quiz de Nuestra Historia", title: "Prueba de Complicidad",
+        questions: [
+          { q: "¿Qué hora mágica aparece siempre en nuestras notas y sobres?", options: ["1:11", "3:33", "5:55"], correct: 0 },
+          { q: "¿Dónde nos dimos ese abrazo eterno rodeados de árboles altos en Cusco?", options: ["En la Plaza de Armas", "En el bosque de eucaliptos", "En Sacsayhuamán"], correct: 1 },
+          { q: "¿Cuántas veces te elijo hoy y para siempre?", options: ["Mil veces", "Un millón de veces", "Tres millones de veces"], correct: 2 }
+        ],
+        rewardText: "¡100% de aciertos! Definitivamente somos almas gemelas. Tienes un vale por un abrazo interminable apenas nos reencontremos." },
+      { day: 19, type: "video", typeLabel: "Video Frente a Cámara", title: "A Solo 5 Días de Nuestro 24",
+        videoType: "youtube", videoSrc: "", videoTitle: "Contando los días para celebrar otro 24 juntos", clue: "E",
+        textWithClue: "Ya falta poquísimo para el 24 de diciembre. <span class='secret-clue-char'>E</span>res mi pensamiento favorito las 24 horas de los 7 días de la semana." },
+      { day: 20, type: "scratch", typeLabel: "Tarjeta Raspa y Gana", title: "Nuestro Universo en Vino y Crema", photoSrc: "",
+        photoFallbackTitle: "Nebulosa del Telescopio Hubble • 24 de Octubre", photoFallbackSubtitle: "Hasta el cosmos tenía tus colores favoritos",
+        text: "Raspa la superficie dorada. Así lucía el universo el día exacto en que nuestras almas se conectaron en Lima." },
+      { day: 21, type: "audio", typeLabel: "Audio Nocturno • Estilo Crepúsculo", title: "Vísperas de Nochebuena Contigo",
+        audioSrc: "", audioDuration: "01:52", clue: "2",
+        textWithClue: "Escucha este audio con calma esta noche. Faltan solo <span class='secret-clue-char'>2</span> pasos más en las pistas doradas para abrir la bóveda secreta del final." },
+      { day: 22, type: "vinyl", typeLabel: "Vinilo Giratorio & Canción", title: "Nuestra Canción de Invierno",
+        songTitle: "Turning Page", songArtist: "Sleeping At Last",
+        audioSrc: "https://res.cloudinary.com/i2cveatu/video/upload/v1795991964/sleeping_at_last_-_turning_page_lyrics.mp3", lyrics: "\"Every kiss, your purest intention... I've been waiting for you.\"",
+        text: "Cada capítulo contigo es más bonito que el anterior. Gracias por enseñarme a amar con tanta paz y verdad." },
+      { day: 23, type: "letter", typeLabel: "Carta en Pergamino Vintage", title: "La Noche Antes de Nuestro Gran 24",
+        salutation: "Mi pequeña Gigi:",
+        text: "Mañana es 24 de diciembre: se cumplen dos meses desde aquel 24 de octubre en el malecón y nuestro primer mes oficial como enamorados. Prepárate porque mañana abres el último sobre y completas el código de La Escondita. Gracias por existir, por elegirme y por dejarme elegirte todos los días. Te amo con toda mi alma.",
+        signature: "Siempre tuyo, Renzo ❤️" },
+      { day: 24, type: "video", typeLabel: "Nuestro 24 • Gran Final", title: "Feliz 24 y Feliz Navidad, Mi Vida",
+        videoType: "youtube", videoSrc: "", videoTitle: "Dos meses desde nuestro click • Nuestro primer mes oficial", clue: "4",
+        textWithClue: "¡Llegamos al 24! Gracias por hacer de este diciembre el más feliz de mi vida. Con este número <span class='secret-clue-char'>4</span> ya tienes las 9 pistas completas para abrir <strong>La Bóveda Secreta</strong> aquí abajo y descubrir nuestro epílogo de Año Nuevo. Te amo infinito, mi pequeña Gigi ❤️" }
+    ];
+
+    /* =========================================================
+       GALERÍA POLAROID
+       ========================================================= */
+    const POLAROIDS = [
+      { img: "https://i.postimg.cc/g2kzRTPB/IMG-20261025-WA0010-(1).jpg", cap: "El malecón ❤️" },
+      { img: "https://i.postimg.cc/4dtssCzh/IMG-20261024-WA0169.jpg", cap: "Nuestro click" },
+      { img: "https://i.postimg.cc/RhLmJcpc/20261121-160327.jpg", cap: "Tú y yo" },
+      { img: "https://i.postimg.cc/3RjVt3Xs/20261121-155733.jpg", cap: "Qenqo y nuestras pinturas" },
+      { img: "https://i.postimg.cc/Kv8w5SRw/20261122-121311.jpg", cap: "La chica más hermosa del mundo" },
+      { img: "https://i.postimg.cc/xTp7xxmc/october-24-2011-galaxy-ngc-7714.jpg", cap: "Siempre 24" },
+    ];
+
+    /* =========================================================
+       CAJA DE REGALOS
+       ========================================================= */
+    const GIFTS = [
+      { icon: "🍽️", title: "Cena Virtual", desc: "Pedimos delivery los dos a la misma hora y cenamos por videollamada.", wa: "¡Hola mi amor! Quiero canjear mi vale de Cena Virtual 🍽️❤️" },
+      { icon: "🎬", title: "Noche de Película", desc: "Elegimos peli, preparamos palomitas y la vemos juntos por llamada.", wa: "¡Hola mi amor! Quiero canjear mi vale de Noche de Película 🎬🍿" },
+      { icon: "💆", title: "Sesión de Mimos", desc: "Un masaje virtual guiado por audio (o presencial cuando nos veamos).", wa: "¡Hola mi amor! Quiero canjear mi vale de Sesión de Mimos 💆‍♀️❤️" },
+      { icon: "🎨", title: "Taller de Pintura", desc: "Compramos lienzos iguales y pintamos juntos por videollamada.", wa: "¡Hola mi amor! Quiero canjear mi vale de Taller de Pintura 🎨❤️" },
+      { icon: "📞", title: "Llamada Sin Límite", desc: "Una llamada donde hablamos hasta que se nos acabe la voz.", wa: "¡Hola mi amor! Quiero canjear mi vale de Llamada Sin Límite 📞❤️" },
+      { icon: "💌", title: "Carta a Mano", desc: "Te escribo una carta física y te la envío por correo a Azángaro.", wa: "¡Hola mi amor! Quiero canjear mi vale de Carta a Mano 💌❤️" },
+    ];
+
+    /* =========================================================
+       CARTAS ALEATORIAS
+       ========================================================= */
+    const RANDOM_LETTERS = [
+      "Eres mi persona favorita en el mundo entero, sin exagerar ni un poquito.",
+      "Cada noche antes de dormir le pido a Dios que te cuide y te haga feliz.",
+      "El 24 de octubre se volvió mi fecha favorita del calendario, gracias a ti.",
+      "Si el amor tuviera forma, tendría tu risa y tus ojitos.",
+      "Contigo aprendí que amar bonito sí existe, y que se siente así de rico.",
+      "No hay distancia que pueda apagar lo que siento por ti, mi pequeña Gigi.",
+      "Te elijo hoy, mañana, en el próximo 24 y en todos los que vengan.",
+      "Eres el regalo más bonito que la vida me ha dado, y no pienso devolverlo nunca.",
+      "Tus mensajes son lo primero que busco al despertar, y lo último que releo antes de dormir.",
+      "Aunque no pueda abrazarte ahora, mi corazón ya está abrazándote fuerte.",
+      "Me encanta que existas, que seas tú, y que me dejes quererte así.",
+      "Cada 'te extraño' que te digo es un pedacito de mi alma buscando la tuya.",
+      "Quiero un futuro contigo, con planes, con risas, con todo lo que venga.",
+      "Eres mi lugar seguro, mi paz y mi persona favorita al mismo tiempo.",
+      "No me canso de amarte, y creo que nunca me voy a cansar.",
+      "Tu voz me calma hasta los días más pesados, en serio te lo digo.",
+      "El universo se puso muy de acuerdo para que nos encontráramos, y le agradezco.",
+      "Haces que hasta los lunes tengan algo bonito, y eso es mucho decir.",
+      "Eres la casualidad más bonita que me ha pasado en la vida.",
+      "Si tuviera que elegir mil veces, mil veces te elegiría a ti.",
+    ];
+
+    /* =========================================================
+       MENSAJES SORPRESA
+       ========================================================= */
+    const SURPRISE_MESSAGES = [
+      "Eres la casualidad más bonita que Dios puso en mi camino, mi pequeña Gigi.",
+      "Si me pidieran elegir un lugar en el mundo para estar, elegiría a tu lado. Siempre.",
+      "Tu risa es mi canción favorita, y podría escucharla en loop toda la vida.",
+      "Desde el 24 de octubre mi tiempo se mide en 'antes de ti' y 'después de ti'.",
+      "No sé cuántas vidas tenga, pero en todas quiero encontrarte en el malecón.",
+      "Eres mi pensamiento de las 1:20 a.m., mi deseo al ver la luna y mi razón para creer en el amor bonito.",
+      "Aunque estemos a kilómetros, mi corazón siempre tiene señal para llegar a ti.",
+      "Cada 'te extraño' que te mando lleva un pedacito de mi alma buscando la tuya.",
+      "Eres la respuesta a oraciones que ni siquiera sabía que estaba haciendo.",
+      "Contigo hasta el café de la mañana sabe mejor, y eso que ni lo tomo contigo todavía.",
+    ];
+
+    /* =========================================================
+       ESTADO
+       ========================================================= */
+    const STORAGE_KEY_OPENED = "gigi_advent_opened_2026";
+    const STORAGE_KEY_VAULT  = "gigi_advent_vault_unlocked_2026";
+
+    let openedDays = JSON.parse(localStorage.getItem(STORAGE_KEY_OPENED) || "[]");
+    let vaultUnlocked = localStorage.getItem(STORAGE_KEY_VAULT) === "true";
+    let creatorMode = false;
+    let activeAudio = null;
+    let toastTimeout = null;
+    let audioCtx = null, analyser = null, dataArray = null, rafId = null;
+
+    function isDayUnlocked(dayNumber) {
+      if (creatorMode) return true;
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+      if (y > 2026) return true;
+      if (y === 2026 && m === 11) return d >= dayNumber;
+      return false;
+    }
+
+    /* =========================================================
+       RENDER GRID
+       ========================================================= */
+    function renderGrid() {
+      const grid = document.getElementById("adventGrid");
+      grid.innerHTML = "";
+      ADVENT_DAYS.forEach((item) => {
+        const unlocked = isDayUnlocked(item.day);
+        const isOpened = openedDays.includes(item.day);
+        const isDay24 = item.day === 24;
+        const hasClue = Boolean(item.clue);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `advent-door p-4 sm:p-5 flex flex-col items-center justify-between text-center min-h-[168px] sm:min-h-[190px] ${isOpened ? "opened" : ""} ${!unlocked ? "locked" : ""} ${isDay24 ? "day-24" : ""}`;
+        card.setAttribute("aria-label", `Día ${item.day}: ${unlocked ? item.title : "Bloqueado"}`);
+        card.onclick = () => handleDoorClick(item, card);
+        const topStatus = unlocked
+          ? isOpened
+            ? `<span class="text-[10px] uppercase tracking-[0.2em] text-goldSoft font-semibold">Abierto ✓</span>`
+            : `<span class="text-[10px] uppercase tracking-[0.2em] text-ivoryParchment/80">Disponible</span>`
+          : `<span class="text-[10px] uppercase tracking-[0.2em] text-ivoryParchment/45">🔒 ${item.day} Dic</span>`;
+        const clueIndicator = hasClue
+          ? `<span class="w-5 h-5 rounded-full bg-obsidian/80 border border-goldAntique/50 flex items-center justify-center text-[10px] text-goldSoft" title="Contiene pista secreta">🗝️</span>`
+          : `<span class="w-5 h-5"></span>`;
+        const sealContent = isOpened
+          ? `<span class="font-serifEditorial font-bold text-xl text-obsidian">${item.day}</span>`
+          : `<span class="font-serifEditorial font-bold text-xl text-goldSoft">${item.day}</span>`;
+        const bottomTitle = isDay24
+          ? `<span class="font-serifEditorial font-bold text-sm sm:text-base text-goldSoft leading-tight">Nuestro 24 • Gran Final</span>`
+          : unlocked
+          ? `<span class="font-serifEditorial text-sm sm:text-base text-ivoryParchment/95 leading-tight line-clamp-2">${item.title}</span>`
+          : `<span class="font-serifEditorial italic text-sm text-ivoryParchment/55">Sobre Lacrado</span>`;
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between z-10">${topStatus}${clueIndicator}</div>
+          <div class="wax-seal-badge my-2.5 z-10">${sealContent}</div>
+          <div class="w-full z-10">${bottomTitle}</div>
+        `;
+        grid.appendChild(card);
+      });
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const count = openedDays.length;
+      const pct = Math.round((count / 24) * 100);
+      document.getElementById("openedCounterText").textContent = `${count} / 24`;
+      document.getElementById("openedProgressBar").style.width = `${pct}%`;
+      const slotsContainer = document.getElementById("clueSlotsContainer");
+      slotsContainer.innerHTML = "";
+      let found = 0; let preview = [];
+      CLUE_DAYS_ORDER.forEach((dayNum) => {
+        const dayObj = ADVENT_DAYS.find((d) => d.day === dayNum);
+        const foundIt = openedDays.includes(dayNum);
+        if (foundIt) found++;
+        preview.push(foundIt ? dayObj.clue : "_");
+        const slot = document.createElement("div");
+        slot.className = `w-6 h-7 sm:w-7 sm:h-8 rounded-md flex items-center justify-center font-serifEditorial font-bold text-sm border transition-all ${foundIt ? "bg-wineDeep border-goldAntique text-goldSoft shadow-[0_0_10px_rgba(212,175,55,.4)]" : "bg-obsidian/85 border-goldAntique/25 text-ivoryParchment/30"}`;
+        slot.textContent = foundIt ? dayObj.clue : "?";
+        slot.title = foundIt ? `Pista día ${dayNum}: ${dayObj.clue}` : `Pista oculta en día ${dayNum}`;
+        slotsContainer.appendChild(slot);
+      });
+      document.getElementById("cluesCounterText").textContent = `${found} / 9`;
+      document.getElementById("vaultCollectedPreview").textContent = preview.join(" ");
+      document.getElementById("statOpened").textContent = `${count}/24`;
+      document.getElementById("statClues").textContent = `${found}/9`;
+      if (vaultUnlocked) {
+        document.getElementById("vaultLockedView").classList.add("hidden");
+        document.getElementById("vaultUnlockedView").classList.remove("hidden");
+      }
+    }
+
+    function handleDoorClick(item, cardEl) {
+      if (!isDayUnlocked(item.day)) {
+        showVintageToast(`Aún no, mi pequeña Gigi... la paciencia hace más dulce la espera. Vuelve el ${item.day} de diciembre ❤️`);
+        return;
+      }
+      if (!openedDays.includes(item.day)) {
+        // Efecto de rotura de lacre
+        if (cardEl) {
+          cardEl.classList.add("opening");
+          setTimeout(() => cardEl.classList.remove("opening"), 700);
+        }
+        openedDays.push(item.day);
+        localStorage.setItem(STORAGE_KEY_OPENED, JSON.stringify(openedDays));
+        renderGrid();
+      }
+      openDayModal(item);
+    }
+
+    function showVintageToast(message) {
+      const toast = document.getElementById("vintageToast");
+      document.getElementById("vintageToastMessage").textContent = message;
+      toast.classList.add("toast-show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove("toast-show"), 3800);
+    }
+
+    /* =========================================================
+       MODAL POR TIPO
+       ========================================================= */
+    function buildVideoEmbed(item) {
+      if (!item.videoSrc) {
+        return `<div class="aspect-video bg-gradient-to-br from-wineDeep/50 via-velvetDark to-obsidian flex flex-col items-center justify-center p-6 text-center relative rounded-xl border border-goldAntique/30">
+          <div class="w-16 h-16 rounded-full bg-wineDeep border-2 border-goldAntique flex items-center justify-center mb-3 shadow-[0_0_20px_rgba(212,175,55,.4)]"><span class="text-goldSoft text-2xl ml-1">▶</span></div>
+          <p class="font-serifEditorial text-xl text-goldSoft font-semibold">${item.videoTitle || 'Video pendiente'}</p>
+          <p class="text-xs text-ivoryParchment/65 mt-1 max-w-xs">Pega el ID de YouTube/Drive o el link .mp4 en el objeto del día ${item.day}.</p>
+        </div>`;
+      }
+      if (item.videoType === "youtube") {
+        return `<iframe class="w-full aspect-video rounded-xl" src="https://www.youtube.com/embed/${item.videoSrc}" title="${item.videoTitle || ''}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+      if (item.videoType === "drive") {
+        return `<iframe class="w-full aspect-video rounded-xl" src="https://drive.google.com/file/d/${item.videoSrc}/preview" allow="autoplay" allowfullscreen></iframe>`;
+      }
+      return `<video controls playsinline class="w-full aspect-video rounded-xl bg-black"><source src="${item.videoSrc}" type="video/mp4" /></video>`;
+    }
+
+    function openDayModal(item) {
+      stopActiveAudio();
+      document.getElementById("modalDayNumber").textContent = item.day;
+      document.getElementById("modalDayBadge").textContent = `${item.day} de Diciembre • ${item.typeLabel}`;
+      document.getElementById("modalDayTitle").textContent = item.title;
+      const body = document.getElementById("modalDynamicContent");
+      const storyHtml = item.textWithClue || item.text || "";
+
+      if (item.type === "video") {
+        body.innerHTML = `<div class="rounded-2xl overflow-hidden border border-goldAntique/45 shadow-xl">${buildVideoEmbed(item)}</div>
+          <p class="font-serifEditorial text-lg sm:text-xl text-ivoryParchment/95 leading-relaxed">${storyHtml}</p>`;
+      } else if (item.type === "audio") {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-r from-wineDeep/45 via-obsidian to-wineDeep/45 border border-goldAntique/45 p-5">
+            <div class="flex items-center justify-between gap-4 mb-3">
+              <button type="button" id="audioPlayBtn" onclick="toggleAudioPlayer('${item.audioSrc || ""}')" class="w-12 h-12 rounded-full btn-gold flex items-center justify-center shrink-0 cursor-pointer text-lg" aria-label="Reproducir">▶</button>
+              <div id="audioWaveContainer" class="flex-1 flex items-center justify-center gap-1.5 h-10">
+                ${'<span class="wave-bar"></span>'.repeat(12)}
+              </div>
+              <span id="audioTimeLabel" class="text-xs font-mono text-goldSoft whitespace-nowrap">0:00 / ${item.audioDuration || "0:00"}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-obsidian border border-goldAntique/25 overflow-hidden">
+              <div id="audioProgressBar" class="h-full bg-gradient-to-r from-wineRich to-goldSoft transition-all duration-200" style="width:0%"></div>
+            </div>
+            <p class="text-[11px] text-center text-ivoryParchment/65 mt-3">🎧 Recomendación: escúchalo con audífonos antes de dormir</p>
+          </div>
+          <p class="font-serifEditorial text-lg sm:text-xl text-ivoryParchment/95 leading-relaxed">${storyHtml}</p>`;
+      } else if (item.type === "vinyl") {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-obsidian/90 border border-goldAntique/40 p-5 flex flex-col sm:flex-row items-center gap-5">
+            <div class="relative shrink-0"><div id="vinylTonearm" class="tonearm"></div>
+              <div id="vinylDisc" class="vinyl-disc"><div class="vinyl-sheen"></div>
+                <div class="vinyl-label"><span class="font-serifEditorial text-[10px] text-goldSoft font-bold tracking-widest">24</span><div class="vinyl-spindle"></div></div>
+              </div>
+            </div>
+            <div class="text-center sm:text-left flex-1">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-goldAntique font-semibold">Canción Dedicada</span>
+              <h4 class="font-serifEditorial text-2xl font-bold text-goldSoft leading-tight mt-0.5">${item.songTitle}</h4>
+              <p class="text-xs text-ivoryParchment/70 mt-0.5 mb-3">${item.songArtist}</p>
+              <button type="button" id="vinylPlayBtn" onclick="toggleVinylPlayer('${item.audioSrc || ""}')" class="btn-wine px-4 py-2 rounded-full text-xs uppercase tracking-widest cursor-pointer">▶ Girar Vinilo</button>
+            </div>
+          </div>
+          <blockquote class="border-l-2 border-goldAntique pl-4 font-serifEditorial italic text-lg text-goldSoft/95">${item.lyrics}</blockquote>
+          <p class="font-serifEditorial text-lg sm:text-xl text-ivoryParchment/95 leading-relaxed">${storyHtml}</p>`;
+      } else if (item.type === "scratch") {
+        body.innerHTML = `
+          <div class="text-center">
+            <p class="text-xs uppercase tracking-[0.2em] text-goldSoft mb-3">✨ Frota con tu dedo sobre el sello dorado ✨</p>
+            <div class="scratch-wrapper">
+              <div class="absolute inset-0 bg-gradient-to-br from-wineDeep via-velvetDark to-obsidian flex flex-col items-center justify-center p-4 text-center">
+                ${item.photoSrc
+                  ? `<img src="${item.photoSrc}" alt="${item.title}" class="w-full h-full object-cover" />`
+                  : `<div class="w-12 h-12 rounded-full bg-wineRich/60 border border-goldAntique flex items-center justify-center mb-2"><span class="text-goldSoft text-xl">❤️</span></div>
+                     <p class="font-serifEditorial text-xl font-bold text-goldSoft">${item.photoFallbackTitle}</p>
+                     <p class="text-xs text-ivoryParchment/75 mt-1">${item.photoFallbackSubtitle}</p>`}
+              </div>
+              <canvas id="scratchCanvas"></canvas>
+            </div>
+          </div>
+          <p class="font-serifEditorial text-lg sm:text-xl text-ivoryParchment/95 leading-relaxed pt-1">${storyHtml}</p>`;
+        setTimeout(() => initScratchCard(), 60);
+      } else if (item.type === "letter") {
+        body.innerHTML = `
+          <div class="parchment-paper rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+            <svg class="absolute -top-2 -left-2 w-20 h-20 opacity-85 pointer-events-none" viewBox="0 0 120 120" fill="none">
+              <path d="M25 65 C15 45, 30 20, 52 25 C65 12, 88 22, 82 42 C96 52, 85 78, 65 75 C52 90, 28 82, 25 65 Z" fill="#590d22" />
+              <path d="M35 58 C28 44, 38 28, 52 32 C61 23, 76 30, 72 44 C82 51, 74 68, 60 66 C51 76, 36 70, 35 58 Z" fill="#7a1428" />
+              <path d="M68 72 Q88 84 96 102 Q78 92 64 78 Z" fill="#2d4a2b" opacity="0.85" />
+            </svg>
+            <p class="font-serifEditorial italic text-xl font-bold text-wineDeep mb-3 relative z-10">${item.salutation}</p>
+            <p class="font-serifEditorial text-lg sm:text-xl leading-relaxed text-[#24090e] relative z-10">${storyHtml}</p>
+            <p class="font-scriptSignature text-3xl text-wineDeep text-right mt-5 relative z-10">${item.signature}</p>
+          </div>`;
+      } else if (item.type === "quiz") {
+        const quizHtml = item.questions.map((qObj, qIdx) => `
+          <div class="rounded-xl bg-obsidian/85 border border-goldAntique/30 p-4">
+            <p class="font-serifEditorial text-lg font-semibold text-goldSoft mb-2.5">${qIdx + 1}. ${qObj.q}</p>
+            <div class="space-y-2">
+              ${qObj.options.map((opt, oIdx) => `
+                <button type="button" onclick="selectQuizOption(${qIdx}, ${oIdx}, ${qObj.correct}, this)" class="quiz-opt-${qIdx} w-full text-left px-3.5 py-2.5 rounded-lg bg-velvetDark border border-ivoryParchment/15 hover:border-goldAntique/60 text-xs sm:text-sm text-ivoryParchment transition cursor-pointer">${opt}</button>
+              `).join("")}
+            </div>
+          </div>`).join("");
+        body.innerHTML = `
+          <div class="space-y-3.5" id="quizContainer" data-total="${item.questions.length}" data-correct="0">${quizHtml}</div>
+          <div id="quizRewardBox" class="hidden rounded-2xl bg-wineDeep/45 border border-goldAntique p-4 text-center"><p class="font-serifEditorial italic text-lg text-goldSoft font-semibold">✨ ${item.rewardText}</p></div>`;
+      } else if (item.type === "ticket") {
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(item.whatsappMsg)}`;
+        body.innerHTML = `
+          <div class="vip-ticket p-6 text-center my-2">
+            <span class="text-[10px] uppercase tracking-[0.28em] text-wineDeep font-bold block mb-1">★ Pase Oficial • Edición Diciembre ★</span>
+            <h4 class="font-serifEditorial text-2xl sm:text-3xl font-bold text-wineDeep leading-tight mb-2">${item.ticketTitle}</h4>
+            <div class="my-3 border-t border-dashed border-wineDeep/40"></div>
+            <p class="text-xs sm:text-sm text-[#24090e]/85 max-w-sm mx-auto mb-5">${item.ticketSubtitle}</p>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-wine inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold"><span>Canjear Ticket Ahora</span><span>❤️</span></a>
+          </div>`;
+      } else if (item.type === "snoopy") {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-ivoryParchment p-6 text-center border-2 border-goldAntique shadow-inner">
+            <svg class="w-36 h-36 mx-auto mb-2" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M62 72 C55 48, 82 34, 112 42 C136 48, 148 66, 140 82 C132 95, 108 94, 92 90 C78 94, 66 86, 62 72 Z" fill="#FFFFFF" stroke="#171012" stroke-width="3.2" />
+              <path d="M74 62 C62 68, 56 92, 66 104 C74 112, 86 102, 84 84 C83 72, 78 64, 74 62 Z" fill="#171012" />
+              <ellipse cx="141" cy="68" rx="6.5" ry="5" fill="#171012" />
+              <path d="M104 54 Q110 50 116 54" stroke="#171012" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M106 64 Q112 60 118 64" stroke="#171012" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M114 82 Q126 86 134 78" stroke="#171012" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M84 92 Q98 98 112 92 L114 100 Q98 106 82 100 Z" fill="#7a1428" stroke="#171012" stroke-width="2.2" />
+              <path d="M82 100 C74 122, 76 146, 86 158 L112 158 C120 144, 118 120, 112 100 Z" fill="#FFFFFF" stroke="#171012" stroke-width="3" />
+              <ellipse cx="86" cy="162" rx="14" ry="7" fill="#FFFFFF" stroke="#171012" stroke-width="3" />
+              <ellipse cx="110" cy="162" rx="14" ry="7" fill="#FFFFFF" stroke="#171012" stroke-width="3" />
+              <g transform="translate(102, 108) rotate(-8)"><rect x="0" y="0" width="52" height="36" rx="4" fill="#590d22" stroke="#d4af37" stroke-width="2" /><path d="M2 2 L26 20 L50 2" stroke="#d4af37" stroke-width="1.8" fill="none" /><circle cx="26" cy="19" r="5" fill="#e8c96b" /></g>
+              <ellipse cx="106" cy="126" rx="9" ry="6" fill="#FFFFFF" stroke="#171012" stroke-width="2.6" />
+            </svg>
+            <span class="text-[11px] uppercase tracking-[0.24em] text-wineDeep font-bold">Entrega Especial</span>
+          </div>
+          <p class="font-serifEditorial text-lg sm:text-xl text-ivoryParchment/95 leading-relaxed">${storyHtml}</p>`;
+      }
+
+      // Pastel virtual solo para el día 24
+      if (item.day === 24) {
+        body.innerHTML += `
+          <div class="mt-4 rounded-2xl bg-gradient-to-br from-wineDeep/60 via-obsidian to-velvetDark border border-goldAntique/50 p-5 text-center">
+            <p class="font-serifEditorial italic text-lg text-goldSoft mb-3">🎂 Sopla las velitas, mi amor 🎂</p>
+            <div id="cakeContainer" class="relative inline-block cursor-pointer select-none" onclick="blowCandles()">
+              <svg width="220" height="180" viewBox="0 0 220 180">
+                <rect x="45" y="115" width="130" height="45" rx="6" fill="#7a1428" stroke="#d4af37" stroke-width="2"/>
+                <rect x="45" y="103" width="130" height="16" rx="4" fill="#f5efe6" stroke="#d4af37" stroke-width="1.5"/>
+                <path d="M45 103 Q70 94 95 103 Q120 94 145 103 Q165 96 175 103" fill="none" stroke="#e8c96b" stroke-width="3"/>
+                <g id="candlesGroup">
+                  <rect x="78" y="70" width="6" height="34" fill="#e8c96b"/>
+                  <rect x="108" y="62" width="6" height="42" fill="#e8c96b"/>
+                  <rect x="138" y="70" width="6" height="34" fill="#e8c96b"/>
+                  <ellipse id="flame1" cx="81" cy="64" rx="5" ry="9" fill="#ffb347"/>
+                  <ellipse id="flame2" cx="111" cy="56" rx="5" ry="9" fill="#ffb347"/>
+                  <ellipse id="flame3" cx="141" cy="64" rx="5" ry="9" fill="#ffb347"/>
+                </g>
+              </svg>
+            </div>
+            <p class="text-xs text-ivoryParchment/70 mt-2">Toca el pastel para soplar 🎈</p>
+          </div>`;
+      }
+
+      const clueFooter = document.getElementById("modalClueFooter");
+      if (item.clue) {
+        clueFooter.classList.remove("hidden");
+        document.getElementById("modalClueBadge").textContent = item.clue;
+      } else clueFooter.classList.add("hidden");
+
+      const modal = document.getElementById("dayModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDayModal() {
+      stopActiveAudio();
+      const modal = document.getElementById("dayModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("dayModal").addEventListener("click", (e) => { if (e.target.id === "dayModal") closeDayModal(); });
+
+    /* =========================================================
+       AUDIO / VINYL
+       ========================================================= */
+    function stopActiveAudio() {
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    }
+    function playAmbientSynthTone() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [293.66, 349.23, 440.0, 523.25].forEach((f, idx) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, ctx.currentTime + idx * 0.25);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.04, ctx.currentTime + idx * 0.25 + 0.1);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.25 + 2.2);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.25); osc.stop(ctx.currentTime + idx * 0.25 + 2.3);
+        });
+      } catch (e) {}
+    }
+
+    function toggleAudioPlayer(src) {
+      const btn = document.getElementById("audioPlayBtn");
+      const waves = document.getElementById("audioWaveContainer");
+      const progressBar = document.getElementById("audioProgressBar");
+      const timeLabel = document.getElementById("audioTimeLabel");
+      const isPlaying = waves.classList.contains("wave-active");
+
+      if (isPlaying) {
+        stopActiveAudio();
+        waves.classList.remove("wave-active");
+        btn.textContent = "▶";
+        return;
+      }
+
+      waves.classList.add("wave-active");
+      btn.textContent = "❚❚";
+
+      if (!src) { playAmbientSynthTone(); return; }
+
+      activeAudio = new Audio(src);
+      activeAudio.crossOrigin = "anonymous";
+      activeAudio.play().catch(() => {});
+
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioCtx.createMediaElementSource(activeAudio);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 64;
+        source.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+      } catch (e) { analyser = null; }
+
+      const updateProgress = () => {
+        if (!activeAudio) return;
+        const pct = activeAudio.duration ? (activeAudio.currentTime / activeAudio.duration) * 100 : 0;
+        if (progressBar) progressBar.style.width = pct + "%";
+        if (timeLabel) {
+          const fmt = (s) => isNaN(s) ? "0:00" : `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+          timeLabel.textContent = `${fmt(activeAudio.currentTime)} / ${fmt(activeAudio.duration)}`;
+        }
+        if (analyser && waves.classList.contains("wave-active")) {
+          analyser.getByteFrequencyData(dataArray);
+          const bars = waves.querySelectorAll(".wave-bar");
+          bars.forEach((bar, i) => {
+            const v = dataArray[i % dataArray.length] / 255;
+            bar.style.height = `${8 + v * 30}px`;
+          });
+          rafId = requestAnimationFrame(updateProgress);
+        }
+      };
+      activeAudio.addEventListener("loadedmetadata", updateProgress);
+      activeAudio.addEventListener("timeupdate", updateProgress);
+      activeAudio.onended = () => {
+        waves.classList.remove("wave-active");
+        btn.textContent = "▶";
+        if (progressBar) progressBar.style.width = "0%";
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      };
+    }
+
+    function toggleVinylPlayer(src) {
+      const disc = document.getElementById("vinylDisc"), arm = document.getElementById("vinylTonearm"), btn = document.getElementById("vinylPlayBtn");
+      const isSpinning = disc.classList.contains("spinning");
+      if (isSpinning) { stopActiveAudio(); disc.classList.remove("spinning"); arm.classList.remove("playing"); btn.textContent = "▶ Girar Vinilo"; }
+      else {
+        disc.classList.add("spinning"); arm.classList.add("playing"); btn.textContent = "❚❚ Pausar Vinilo";
+        if (src) { activeAudio = new Audio(src); activeAudio.play().catch(() => {}); activeAudio.onended = () => { disc.classList.remove("spinning"); arm.classList.remove("playing"); btn.textContent = "▶ Girar Vinilo"; }; }
+        else playAmbientSynthTone();
+      }
+    }
+
+    /* =========================================================
+       SCRATCH
+       ========================================================= */
+    function initScratchCard() {
+      const canvas = document.getElementById("scratchCanvas");
+      if (!canvas) return;
+      const parent = canvas.parentElement;
+      canvas.width = parent.offsetWidth;
+      canvas.height = parent.offsetHeight;
+      const ctx = canvas.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#7a1428"); grad.addColorStop(0.35, "#d4af37"); grad.addColorStop(0.65, "#e8c96b"); grad.addColorStop(1, "#590d22");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#171012"; ctx.font = "600 18px 'Cormorant Garamond', serif"; ctx.textAlign = "center";
+      ctx.fillText("✦ Raspa aquí, mi pequeña Gigi ✦", canvas.width / 2, canvas.height / 2);
+      let isDrawing = false;
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - rect.left, y: cy - rect.top };
+      }
+      function scratch(e) {
+        if (!isDrawing) return; e.preventDefault();
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath(); ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2); ctx.fill();
+      }
+      canvas.addEventListener("mousedown", (e) => { isDrawing = true; scratch(e); });
+      canvas.addEventListener("mousemove", scratch);
+      window.addEventListener("mouseup", () => (isDrawing = false));
+      canvas.addEventListener("touchstart", (e) => { isDrawing = true; scratch(e); }, { passive: false });
+      canvas.addEventListener("touchmove", scratch, { passive: false });
+      canvas.addEventListener("touchend", () => (isDrawing = false));
+    }
+
+    /* =========================================================
+       QUIZ
+       ========================================================= */
+    function selectQuizOption(qIdx, oIdx, correctIdx, btnEl) {
+      const groupBtns = document.querySelectorAll(`.quiz-opt-${qIdx}`);
+      groupBtns.forEach((b) => { b.disabled = true; b.classList.remove("hover:border-goldAntique/60"); });
+      const container = document.getElementById("quizContainer");
+      let currentCorrect = parseInt(container.dataset.correct || "0", 10);
+      const total = parseInt(container.dataset.total || "3", 10);
+      if (oIdx === correctIdx) {
+        btnEl.classList.add("bg-wineDeep", "border-goldAntique", "text-goldSoft", "font-semibold");
+        currentCorrect++; container.dataset.correct = String(currentCorrect);
+      } else {
+        btnEl.classList.add("bg-rose-950/80", "border-rose-500", "text-rose-200");
+        groupBtns[correctIdx].classList.add("border-goldAntique", "text-goldSoft");
+      }
+      if (currentCorrect === total) {
+        document.getElementById("quizRewardBox").classList.remove("hidden");
+        triggerHeartCelebration(35);
+      }
+    }
+
+    /* =========================================================
+       BÓVEDA
+       ========================================================= */
+    function attemptUnlockVault(e) {
+      e.preventDefault();
+      const input = document.getElementById("secretKeyInput");
+      const errorMsg = document.getElementById("vaultErrorMsg");
+      const entered = input.value.trim().toUpperCase().replace(/\s+/g, "");
+      if (entered === SECRET_PHRASE) {
+        vaultUnlocked = true;
+        localStorage.setItem(STORAGE_KEY_VAULT, "true");
+        errorMsg.classList.add("hidden");
+        updateProgressUI();
+        triggerHeartCelebration(80);
+        playAmbientSynthTone();
+      } else errorMsg.classList.remove("hidden");
+    }
+
+    /* =========================================================
+       CREATOR MODE
+       ========================================================= */
+    function toggleCreatorMode() {
+      creatorMode = !creatorMode;
+      document.getElementById("creatorLabel").textContent = `Modo Creador (Vista Previa): ${creatorMode ? "ON" : "OFF"}`;
+      document.getElementById("creatorIcon").textContent = creatorMode ? "🔓" : "⚙️";
+      document.getElementById("creatorModeBanner").classList.toggle("hidden", !creatorMode);
+      renderGrid();
+    }
+
+    /* =========================================================
+       MODO LUNA
+       ========================================================= */
+    function toggleMoonMode() {
+      document.body.classList.toggle("moon-mode");
+      document.getElementById("moonToggle").textContent =
+        document.body.classList.contains("moon-mode") ? "☀️" : "🌙";
+    }
+
+    /* =========================================================
+       PASTEL DEL DÍA 24
+       ========================================================= */
+    function blowCandles() {
+      ["flame1","flame2","flame3"].forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) {
+          setTimeout(() => {
+            el.style.transition = "opacity .4s, transform .4s";
+            el.style.opacity = "0";
+            el.style.transform = "translateY(-15px) scale(0)";
+          }, i * 200);
+        }
+      });
+      triggerHeartCelebration(120);
+      playAmbientSynthTone();
+    }
+
+    /* =========================================================
+       MENSAJE SORPRESA + CARTAS
+       ========================================================= */
+    function showSurprise() {
+      const el = document.getElementById("surpriseMessage");
+      const next = SURPRISE_MESSAGES[Math.floor(Math.random() * SURPRISE_MESSAGES.length)];
+      el.style.opacity = "0";
+      setTimeout(() => { el.textContent = next; el.style.opacity = "1"; }, 220);
+    }
+    function showRandomLetter() {
+      const el = document.getElementById("surpriseMessage");
+      el.style.opacity = "0";
+      setTimeout(() => {
+        const next = RANDOM_LETTERS[Math.floor(Math.random() * RANDOM_LETTERS.length)];
+        el.innerHTML = `<span class="block text-xs uppercase tracking-widest text-goldAntique mb-2">💌 Carta del día</span>${next}`;
+        el.style.opacity = "1";
+      }, 220);
+    }
+
+    /* =========================================================
+       BUZÓN DE DESEOS
+       ========================================================= */
+    function sendWishToWhatsApp() {
+      const txt = document.getElementById("wishBoxInput").value.trim();
+      if (!txt) { showVintageToast("Escribe primero algo bonito, mi amor ✨"); return; }
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("💌 Buzón de Deseos (Gigi): " + txt)}`;
+      window.open(url, "_blank");
+    }
+
+    /* =========================================================
+       POLAROIDS + GIFTS RENDER
+       ========================================================= */
+    function renderPolaroids() {
+      const g = document.getElementById("polaroidGallery");
+      g.innerHTML = POLAROIDS.map(p => `
+        <div class="polaroid">
+          <img src="${p.img}" alt="${p.cap}" onerror="this.style.background='linear-gradient(135deg,#590d22,#171012)';this.alt='';" />
+          <div class="cap">${p.cap}</div>
+        </div>`).join("");
+    }
+    function renderGifts() {
+      const g = document.getElementById("giftBoxGrid");
+      g.innerHTML = GIFTS.map(gift => {
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(gift.wa)}`;
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="gift-card p-5 block text-left">
+          <div class="text-3xl mb-2">${gift.icon}</div>
+          <h4 class="font-serifEditorial text-xl font-bold text-goldSoft mb-1">${gift.title}</h4>
+          <p class="text-xs text-ivoryParchment/75 leading-relaxed mb-3">${gift.desc}</p>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-goldAntique font-semibold">Canjear →</span>
+        </a>`;
+      }).join("");
+    }
+
+    /* =========================================================
+       STATS: días juntos + próximo 24 + contador en vivo
+       ========================================================= */
+    function updateStats() {
+      const now = Date.now();
+      const daysTogether = Math.floor((now - START_DATE) / (1000 * 60 * 60 * 24));
+      document.getElementById("statDaysTogether").textContent = Math.max(0, daysTogether);
+      const today = new Date();
+      let next24 = new Date(today.getFullYear(), today.getMonth(), 24);
+      if (today.getDate() >= 24) next24.setMonth(next24.getMonth() + 1);
+      const diff = Math.ceil((next24 - today) / (1000 * 60 * 60 * 24));
+      document.getElementById("statNext24").textContent = Math.max(0, diff);
+    }
+    function updateLiveTogether() {
+      const now = Date.now();
+      let diff = Math.max(0, now - START_DATE);
+      const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+      const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+      const m = Math.floor(diff / 60000); diff -= m * 60000;
+      const s = Math.floor(diff / 1000);
+      const el = document.getElementById("liveTogether");
+      if (el) el.textContent = `${d}d ${String(h).padStart(2,"0")}h ${String(m).padStart(2,"0")}m ${String(s).padStart(2,"0")}s`;
+    }
+    setInterval(updateStats, 60000);
+    setInterval(updateLiveTogether, 1000);
+
+    /* =========================================================
+       PARTÍCULAS DORADAS + CORAZONES
+       ========================================================= */
+    const dustCanvas = document.getElementById("ambientDustCanvas"), dustCtx = dustCanvas.getContext("2d");
+    let dustParticles = [];
+    function resizeDustCanvas() {
+      dustCanvas.width = window.innerWidth; dustCanvas.height = window.innerHeight;
+      const count = Math.min(75, Math.floor((dustCanvas.width * dustCanvas.height) / 15000));
+      dustParticles = Array.from({ length: count }, () => ({
+        x: Math.random() * dustCanvas.width, y: Math.random() * dustCanvas.height,
+        r: Math.random() * 1.6 + 0.4, alpha: Math.random() * 0.65 + 0.15,
+        dAlpha: (Math.random() * 0.012 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+        vy: -(Math.random() * 0.16 + 0.04),
+      }));
+    }
+    function animateDust() {
+      dustCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+      for (const p of dustParticles) {
+        p.alpha += p.dAlpha;
+        if (p.alpha >= 0.85 || p.alpha <= 0.1) p.dAlpha *= -1;
+        p.y += p.vy;
+        if (p.y < -5) { p.y = dustCanvas.height + 5; p.x = Math.random() * dustCanvas.width; }
+        dustCtx.beginPath(); dustCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        dustCtx.fillStyle = `rgba(212,175,55,${p.alpha})`; dustCtx.fill();
+      }
+      requestAnimationFrame(animateDust);
+    }
+
+    const celebCanvas = document.getElementById("celebrationCanvas"), celebCtx = celebCanvas.getContext("2d");
+    let celebHearts = [], celebActive = false;
+    function resizeCelebCanvas() { celebCanvas.width = window.innerWidth; celebCanvas.height = window.innerHeight; }
+    function triggerHeartCelebration(amount = 60) {
+      const colors = ["#d4af37", "#e8c96b", "#7a1428", "#590d22", "#f5efe6"];
+      for (let i = 0; i < amount; i++) {
+        celebHearts.push({
+          x: Math.random() * celebCanvas.width, y: -20 - Math.random() * 240,
+          size: Math.random() * 13 + 9, vy: Math.random() * 2.5 + 1.5,
+          vx: (Math.random() - 0.5) * 1.5, sway: Math.random() * Math.PI * 2,
+          color: colors[Math.floor(Math.random() * colors.length)], alpha: 0.95,
+        });
+      }
+      if (!celebActive) { celebActive = true; animateCelebHearts(); }
+    }
+    function animateCelebHearts() {
+      celebCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+      for (let i = celebHearts.length - 1; i >= 0; i--) {
+        const h = celebHearts[i];
+        h.sway += 0.04; h.x += h.vx + Math.sin(h.sway) * 0.6; h.y += h.vy;
+        if (h.y > celebCanvas.height * 0.78) h.alpha -= 0.02;
+        celebCtx.save(); celebCtx.translate(h.x, h.y);
+        celebCtx.globalAlpha = Math.max(0, h.alpha); celebCtx.fillStyle = h.color;
+        celebCtx.beginPath();
+        const topH = h.size * 0.3;
+        celebCtx.moveTo(0, topH);
+        celebCtx.bezierCurveTo(0, 0, -h.size / 2, 0, -h.size / 2, topH);
+        celebCtx.bezierCurveTo(-h.size / 2, (h.size + topH) / 2, 0, (h.size + topH) / 1.25, 0, h.size);
+        celebCtx.bezierCurveTo(0, (h.size + topH) / 1.25, h.size / 2, (h.size + topH) / 2, h.size / 2, topH);
+        celebCtx.bezierCurveTo(h.size / 2, 0, 0, 0, 0, topH);
+        celebCtx.closePath(); celebCtx.fill(); celebCtx.restore();
+        if (h.y > celebCanvas.height + 30 || h.alpha <= 0) celebHearts.splice(i, 1);
+      }
+      if (celebHearts.length > 0) requestAnimationFrame(animateCelebHearts);
+      else { celebActive = false; celebCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height); }
+    }
+
+    window.addEventListener("resize", () => { resizeDustCanvas(); resizeCelebCanvas(); });
+    window.onload = function () {
+      resizeDustCanvas(); resizeCelebCanvas(); animateDust();
+      renderGrid(); renderPolaroids(); renderGifts(); updateStats(); updateLiveTogether();
+
+      // Toast de bienvenida (solo primera vez)
+      if (!localStorage.getItem("gigi_welcomed")) {
+        localStorage.setItem("gigi_welcomed", "1");
+        setTimeout(() => showVintageToast("¡Hola, mi pequeña Gigi! Qué bueno verte por aquí 🥰 Abre un sobre cada día."), 800);
+      }
+
+      // Video epílogo
+      const epi = document.getElementById("epilogueVideoContainer");
+      if (epi) {
+        epi.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/TU_VIDEO_ID" title="Mensaje final" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+    };
+  </script>
+</body>
+</html>
