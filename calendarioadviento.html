@@ -539,7 +539,7 @@
        ========================================================= */
     const ADVENT_DAYS = [
       { day: 1, type: "video", typeLabel: "Video Frente a Cámara", title: "El Comienzo de Nuestro Diciembre",
-        videoType: "youtube", videoSrc: "", videoTitle: "Bienvenida a nuestros 24 días, mi pequeña Gigi",
+        videoType: "youtube", videoSrc: "9F0oXblOZTA", videoTitle: "Bienvenida a nuestros 24 días, mi pequeña Gigi",
         text: "Holi, mi amor. Quise empezar este diciembre mirándote a través de esta pantalla para recordarte que cada día que pasa te quiero más. Abre un sobre cada día y guarda bien las pistas doradas que irás encontrando en el camino." },
       { day: 2, type: "scratch", typeLabel: "Tarjeta Raspa y Gana", title: "Un Recuerdo Bajo el Cielo",
         photoSrc: "", photoFallbackTitle: "Nuestro Primer Click en el Malecón", photoFallbackSubtitle: "Lima • 24 de Octubre", clue: "S",
@@ -1172,14 +1172,14 @@
 
     /* =========================================================
        CREATOR MODE
-       ========================================================= 
+       =========================================================*/ 
     function toggleCreatorMode() {
       creatorMode = !creatorMode;
       document.getElementById("creatorLabel").textContent = `Modo Creador (Vista Previa): ${creatorMode ? "ON" : "OFF"}`;
       document.getElementById("creatorIcon").textContent = creatorMode ? "🔓" : "⚙️";
       document.getElementById("creatorModeBanner").classList.toggle("hidden", !creatorMode);
       renderGrid();
-    }*/
+    }
 
     /* =========================================================
        MODO LUNA
