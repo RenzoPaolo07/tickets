@@ -2,10 +2,72 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; url=calendarioadviento.html">
-    <title>Redirigiendo...</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Principal - Gigi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .contenedor {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .boton {
+            display: block;
+            text-decoration: none;
+            background-color: #ff6b81;
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .boton:hover {
+            background-color: #ff4757;
+            transform: translateY(-2px);
+        }
+    </style>
 </head>
 <body>
-    <p>Si no eres redirigido automáticamente, <a href="calendarioadviento.html">haz clic aquí</a>.</p>
+
+    <div class="contenedor">
+        <h1>✨ Elige una opción ✨</h1>
+        <p>Selecciona a dónde quieres ir:</p>
+        
+        <div class="menu">
+            <a href="1ermes.html" class="boton">1er Mes</a>
+            <a href="calendarioadviento.html" class="boton">Calendario de Adviento</a>
+            <a href="Mes.html" class="boton">Mes</a>
+            <a href="RamoMaquillaje.html" class="boton">Ramo de Maquillaje</a>
+            <a href="Tickets.html" class="boton">Tickets</a>
+        </div>
+    </div>
+
 </body>
 </html>

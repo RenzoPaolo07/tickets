@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Crónica de Gianzo • Nuestro Primer Mes</title>
+
+  <!-- Google Fonts: Tipografías editoriales vintage y de lujo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       VARIABLES Y ESTILOS BASE
+       ===================================================================== */
+    :root {
+      /* Paleta Periódico Vintage */
+      --paper-bg: #f6f0e2;
+      --paper-light: #fdfaf2;
+      --paper-dark: #e8dec8;
+      --ink: #181818;
+      --ink-soft: #3a352f;
+      --ink-muted: #5c5346;
+      --rule-color: #2b2620;
+
+      /* Paleta Cuponera Dorada */
+      --luxe-bg: #0e0e0e;
+      --luxe-card: #151412;
+      --luxe-card-hover: #1b1915;
+      --gold-primary: #d4af37;
+      --gold-light: #f3d27a;
+      --gold-dark: #9e7b20;
+      --gold-gradient: linear-gradient(135deg, #9e7b20 0%, #f3d27a 45%, #d4af37 70%, #9e7b20 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      background-color: var(--paper-bg);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =====================================================================
+       BARRA DE NAVEGACIÓN FLOTANTE / PESTAÑAS ELEGANTES
+       ===================================================================== */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(24, 24, 24, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 0.65rem 1rem;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+      background: transparent;
+      color: #f3ede0;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .nav-tab:hover,
+    .nav-tab.active {
+      background: var(--gold-gradient);
+      color: #111;
+      border-color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       SECCIÓN 1: EL PERIÓDICO DE NUESTRO PRIMER MES
+       ===================================================================== */
+    .newspaper-section {
+      position: relative;
+      background-color: var(--paper-bg);
+      /* Textura sutil de papel antiguo con gradientes radiales */
+      background-image:
+        radial-gradient(rgba(120, 95, 60, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(90, 70, 40, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, rgba(253, 250, 242, 0.8) 0%, rgba(246, 240, 226, 0.95) 50%, rgba(232, 222, 200, 0.7) 100%);
+      background-size: 28px 28px, 19px 19px, 100% 100%;
+      background-position: 0 0, 12px 14px, 0 0;
+      padding: 2rem 1rem 3.5rem;
+      border-bottom: 4px double var(--ink);
+    }
+
+    .newspaper-sheet {
+      max-width: 1120px;
+      margin: 0 auto;
+      background-color: var(--paper-light);
+      border: 1px solid rgba(24, 24, 24, 0.25);
+      outline: 4px solid var(--paper-light);
+      box-shadow:
+        0 18px 45px rgba(24, 20, 15, 0.14),
+        inset 0 0 60px rgba(160, 130, 85, 0.08);
+      padding: 2.2rem 2.2rem 2.6rem;
+    }
+
+    /* Cabecera (Masthead) */
+    .masthead {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .masthead-top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    .masthead-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5.2vw, 3.85rem);
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      color: var(--ink);
+      text-transform: uppercase;
+      margin: 0.55rem 0 0.4rem;
+    }
+
+    .masthead-ornament {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .sub-bar {
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      padding: 0.45rem 0.6rem;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.62rem, 1.3vw, 0.76rem);
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.85rem;
+      background: rgba(246, 240, 226, 0.65);
+    }
+
+    .sub-bar span.sep {
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    /* Hero Headline */
+    .hero-headline {
+      text-align: center;
+      padding: 1.5rem 0.5rem 1.4rem;
+      border-bottom: 3px double var(--ink);
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: var(--paper-light);
+      padding: 0.22rem 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-headline h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-deck {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.12rem, 2vw, 1.38rem);
+      font-style: italic;
+      color: var(--ink-soft);
+      max-width: 780px;
+      margin: 0 auto;
+      line-height: 1.45;
+    }
+
+    /* Grid de Columnas del Periódico */
+    .newspaper-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .col-main {
+      padding-right: 1.8rem;
+      border-right: 1px solid rgba(24, 24, 24, 0.35);
+    }
+
+    .section-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .article-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+
+    .article-byline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--ink-muted);
+      border-top: 1px solid rgba(24, 24, 24, 0.25);
+      border-bottom: 1px solid rgba(24, 24, 24, 0.25);
+      padding: 0.28rem 0;
+      margin-bottom: 1rem;
+    }
+
+    .article-body {
+      column-count: 2;
+      column-gap: 1.5rem;
+      column-rule: 1px solid rgba(24, 24, 24, 0.16);
+      font-size: 0.91rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .article-body p {
+      margin-bottom: 0.9rem;
+    }
+
+    /* Capitular (Drop cap) */
+    .drop-cap::first-letter {
+      font-family: 'Playfair Display', Georgia, serif;
+      float: left;
+      font-size: 3.45rem;
+      line-height: 0.78;
+      padding: 0.1rem 0.45rem 0.05rem 0;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .pull-quote {
+      column-span: all;
+      margin: 1.25rem 0;
+      padding: 0.9rem 1.2rem;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.4;
+      color: var(--ink);
+      background: rgba(246, 240, 226, 0.55);
+    }
+
+    /* Recuadros Laterales Vintage */
+    .col-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .vintage-box {
+      border: 1px solid var(--ink);
+      padding: 0.3rem;
+      background: var(--paper-light);
+    }
+
+    .vintage-box-inner {
+      border: 1px solid rgba(24, 24, 24, 0.55);
+      padding: 1rem 1.05rem;
+      background: rgba(246, 240, 226, 0.35);
+    }
+
+    .box-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--ink);
+      border-bottom: 2px double var(--ink);
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Clima */
+    .weather-cities {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    .weather-city {
+      border: 1px dashed rgba(24, 24, 24, 0.35);
+      padding: 0.5rem 0.4rem;
+      background: var(--paper-light);
+    }
+
+    .weather-city strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+    }
+
+    .weather-city span {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .weather-text {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin-bottom: 0.45rem;
+    }
+
+    .weather-badge {
+      display: block;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.32rem 0.5rem;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      margin: 0.5rem 0;
+      background: rgba(24, 24, 24, 0.05);
+    }
+
+    /* Racha TikTok */
+    .record-stat {
+      text-align: center;
+      margin: 0.35rem 0 0.6rem;
+    }
+
+    .record-stat .big-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .record-stat .sub-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Playlist */
+    .playlist-list {
+      list-style: none;
+      margin-bottom: 0.7rem;
+    }
+
+    .playlist-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      padding: 0.32rem 0;
+      border-bottom: 1px dotted rgba(24, 24, 24, 0.32);
+    }
+
+    .playlist-list li:last-child {
+      border-bottom: none;
+    }
+
+    .playlist-list .song-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .playlist-list .artist {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    .culture-note {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      border-top: 1px solid rgba(24, 24, 24, 0.25);
+      padding-top: 0.5rem;
+      text-align: center;
+    }
+
+    /* Columna de Opinión */
+    .opinion-section {
+      margin-top: 2rem;
+      padding-top: 1.6rem;
+      border-top: 3px double var(--ink);
+    }
+
+    .opinion-box {
+      background: rgba(246, 240, 226, 0.55);
+      border: 1px solid rgba(24, 24, 24, 0.3);
+      padding: 1.6rem 1.8rem;
+    }
+
+    .opinion-header {
+      text-align: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .opinion-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .opinion-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.16rem;
+      line-height: 1.68;
+      color: var(--ink-soft);
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: justify;
+    }
+
+    .opinion-text p {
+      margin-bottom: 0.85rem;
+    }
+
+    .opinion-signature {
+      text-align: right;
+      max-width: 820px;
+      margin: 1rem auto 0;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+
+    /* Pie del periódico y botones */
+    .newspaper-footer {
+      margin-top: 2rem;
+      padding-top: 1.4rem;
+      border-top: 2px solid var(--ink);
+      text-align: center;
+    }
+
+    .editorial-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+      color: var(--ink);
+      max-width: 720px;
+      margin: 0 auto 1.3rem;
+      line-height: 1.45;
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-to-coupons {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.7rem;
+      background: var(--ink);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-primary);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .btn-to-coupons:hover {
+      background: var(--gold-gradient);
+      color: #111;
+      transform: translateY(-2px);
+    }
+
+    .btn-print {
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.35rem;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--ink);
+      color: var(--paper-light);
+    }
+
+    /* =====================================================================
+       SECCIÓN 2: CUPONERA DORADA
+       ===================================================================== */
+    .coupons-section {
+      position: relative;
+      background-color: var(--luxe-bg);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.11), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(158, 123, 32, 0.1), transparent 45%);
+      color: #f3ede0;
+      padding: 4.2rem 1rem 5rem;
+      overflow: hidden;
+    }
+
+    /* Canvas para destellos dorados al canjear */
+    #sparkles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .coupons-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .coupons-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .coupons-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .coupons-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.55rem;
+    }
+
+    .coupons-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-style: italic;
+      color: rgba(243, 237, 224, 0.8);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Barra de contador y reinicio */
+    .coupons-status-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(21, 20, 18, 0.85);
+      padding: 0.55rem 1.25rem;
+      border-radius: 999px;
+    }
+
+    .counter-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+    }
+
+    .btn-reset {
+      font-family: 'Cinzel', serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: transparent;
+      color: rgba(243, 237, 224, 0.65);
+      border: 1px solid rgba(243, 237, 224, 0.25);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+
+    /* Grid de Vales (3x2 en escritorio, 1 col en móvil) */
+    .coupons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+      margin-top: 2rem;
+    }
+
+    /* Estilo Boleto/Ticket Vintage con muescas laterales */
+    .ticket-card {
+      position: relative;
+      background: linear-gradient(155deg, #1a1814 0%, #11100e 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 1.55rem 1.4rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 295px;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Muescas laterales del ticket */
+    .ticket-card::before,
+    .ticket-card::after {
+      content: "";
+      position: absolute;
+      top: 52%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      background: var(--luxe-bg);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 50%;
+      z-index: 3;
+    }
+
+    .ticket-card::before {
+      left: -12px;
+    }
+
+    .ticket-card::after {
+      right: -12px;
+    }
+
+    /* Efecto de brillo sutil al pasar el mouse */
+    .ticket-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        transparent 25%,
+        rgba(243, 210, 122, 0.12) 48%,
+        transparent 68%
+      );
+      transform: translateX(-120%);
+      transition: transform 0.75s ease;
+      pointer-events: none;
+    }
+
+    .ticket-card:hover .ticket-shimmer {
+      transform: translateX(120%);
+    }
+
+    .ticket-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-light);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.6), 0 0 22px rgba(212, 175, 55, 0.14);
+    }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-primary);
+      padding-bottom: 0.65rem;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.35);
+      margin-bottom: 0.9rem;
+    }
+
+    .ticket-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
+    }
+
+    .ticket-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.04rem;
+      line-height: 1.5;
+      color: rgba(243, 237, 224, 0.85);
+      margin-bottom: 1.2rem;
+    }
+
+    .ticket-bottom {
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .ticket-serial {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      color: rgba(212, 175, 55, 0.65);
+      text-align: center;
+    }
+
+    .btn-redeem {
+      width: 100%;
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.72rem 1rem;
+      background: var(--gold-gradient);
+      color: #111;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-redeem:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Estado CANJEADO con sello inclinado dorado */
+    .ticket-card.redeemed {
+      border-color: rgba(212, 175, 55, 0.25);
+      opacity: 0.86;
+    }
+
+    .ticket-card.redeemed .btn-redeem {
+      background: transparent;
+      color: var(--gold-primary);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      cursor: default;
+    }
+
+    .ticket-stamp {
+      display: none;
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-14deg);
+      border: 3px solid var(--gold-light);
+      color: var(--gold-light);
+      background: rgba(14, 14, 14, 0.88);
+      padding: 0.4rem 1.05rem;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      font-size: 0.95rem;
+      box-shadow: 0 0 0 2px rgba(14, 14, 14, 0.9), 0 0 0 4px rgba(212, 175, 55, 0.55);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .ticket-stamp span {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      margin-top: 0.15rem;
+      color: var(--gold-primary);
+    }
+
+    .ticket-card.redeemed .ticket-stamp {
+      display: block;
+      animation: stampPop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    @keyframes stampPop {
+      0% { transform: translate(-50%, -50%) rotate(-14deg) scale(1.8); opacity: 0; }
+      100% { transform: translate(-50%, -50%) rotate(-14deg) scale(1); opacity: 1; }
+    }
+
+    .coupons-footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: rgba(243, 237, 224, 0.65);
+    }
+
+    /* =====================================================================
+       MODAL DE CONFIRMACIÓN (Negro y Dorado)
+       ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 5, 0.82);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: linear-gradient(160deg, #1b1813 0%, #0f0e0c 100%);
+      border: 1px solid var(--gold-primary);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 0 5px rgba(212, 175, 55, 0.12);
+      max-width: 460px;
+      width: 100%;
+      padding: 2rem 1.8rem;
+      text-align: center;
+      color: #f3ede0;
+      position: relative;
+    }
+
+    .modal-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: var(--gold-light);
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+
+    .modal-message {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      line-height: 1.55;
+      color: rgba(243, 237, 224, 0.9);
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-modal-confirm {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.45rem;
+      background: var(--gold-gradient);
+      color: #111;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-modal-cancel {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.2rem;
+      background: transparent;
+      color: rgba(243, 237, 224, 0.75);
+      border: 1px solid rgba(243, 237, 224, 0.3);
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       RESPONSIVE DESIGN (Tablet y Celular)
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .newspaper-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .col-main {
+        padding-right: 0;
+        border-right: none;
+        border-bottom: 2px double var(--ink);
+        padding-bottom: 1.6rem;
+      }
+
+      .coupons-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .newspaper-sheet {
+        padding: 1.35rem 1.1rem 1.8rem;
+      }
+
+      .article-body {
+        column-count: 1;
+      }
+
+      .opinion-box {
+        padding: 1.2rem 1rem;
+      }
+
+      .coupons-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-inner {
+        justify-content: center;
+      }
+
+      .masthead-top-line {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+    }
+
+    /* =====================================================================
+       ESTILOS OPTIMIZADOS PARA IMPRESIÓN (@media print)
+       ===================================================================== */
+    @media print {
+      .top-nav,
+      .coupons-section,
+      .footer-actions,
+      #sparkles-canvas,
+      .modal-overlay {
+        display: none !important;
+      }
+
+      body {
+        background: #fdfaf2 !important;
+        color: #181818 !important;
+      }
+
+      .newspaper-section {
+        padding: 0 !important;
+        border-bottom: none !important;
+      }
+
+      .newspaper-sheet {
+        box-shadow: none !important;
+        border: 1px solid #181818 !important;
+        outline: none !important;
+        max-width: 100% !important;
+        padding: 1.2rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas para partículas doradas al canjear un vale -->
+  <canvas id="sparkles-canvas"></canvas>
+
+  <!-- Barra de navegación elegante con pestañas -->
+  <nav class="top-nav" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <div class="nav-brand">Renzo &amp; Gigi • 1 Mes</div>
+      <div class="nav-tabs">
+        <a href="#periodico" class="nav-tab active" data-tab="periodico">El Periódico</a>
+        <a href="#cuponera" class="nav-tab" data-tab="cuponera">Cuponera Dorada</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================
+       SECCIÓN 1: EL PERIÓDICO DE NUESTRO PRIMER MES
+       =================================================================== -->
+  <section id="periodico" class="newspaper-section">
+    <article class="newspaper-sheet">
+
+      <!-- Cabecera (Masthead) -->
+      <header class="masthead">
+        <div class="masthead-top-line">
+          <span>Año I • Edición Conmemorativa</span>
+          <span>Hecho con cariño para Giani</span>
+        </div>
+        <h2 class="masthead-title">La Crónica de Gianzo</h2>
+        <div class="masthead-ornament">Diario independiente de historias bonitas, audios eternos y promesas cumplidas</div>
+        <div class="sub-bar">
+          <span>CUSCO — AZÁNGARO</span>
+          <span class="sep">|</span>
+          <span>EDICIÓN N° 1</span>
+          <span class="sep">|</span>
+          <span>PRIMER MES</span>
+          <span class="sep">|</span>
+          <span>PRECIO: UN ABRAZO Y UN "¿UN GOLPE NO QUIERES?"</span>
+        </div>
+      </header>
+
+      <!-- Titular Principal -->
+      <div class="hero-headline">
+        <div class="hero-kicker">Edición Especial • Primer Mes</div>
+        <h1>Un mes desde que empezó nuestra historia</h1>
+        <p class="hero-deck">
+          De las clases virtuales al malecón de Lima: cómo dos personas que ni lo planeaban hicieron "click" y convirtieron la distancia en una promesa.
+        </p>
+      </div>
+
+      <!-- Distribución en Columnas Estilo Periódico Clásico -->
+      <div class="newspaper-grid">
+
+        <!-- Columna Principal -->
+        <div class="col-main">
+          <div class="section-tag">Crónica de Portada</div>
+          <h3 class="article-title">La noticia del mes: Cómo empezó todo</h3>
+          <div class="article-byline">Por el corresponsal oficial de tu corazón • Enviado especial entre Cusco y Azángaro</div>
+
+          <div class="article-body">
+            <p class="drop-cap">
+              Nadie habría imaginado que entre pantallas encendidas, diapositivas y apuntes, una primera cámara encendida cambiaría por completo la rutina. Todo empezó viéndote en esas clases virtuales: tu presencia tranquila, tu sonrisa sin darte cuenta y ese algo especial que hizo que, incluso a través de una pantalla, mi atención ya tuviera nombre propio.
+            </p>
+            <p>
+              Luego llegó el encuentro presencial en Lima, y la historia dio un giro inolvidable. Desde vernos en el lobby hasta aquella salida completamente improvisada a Saga, donde terminé saliendo sin celular, sin billetera y sin documentos únicamente por acompañarte. Fue la prueba perfecta de que cuando quieres estar con alguien, el resto pasa a segundo plano.
+            </p>
+            <p>
+              Todavía guardo intacta la imagen de verte salir del vestidor con ese jean, y ese primer agarre de mano tan espontáneo que se sintió como si nos conociéramos desde hace años. Ni un guion de película habría salido tan natural ni tan bonito.
+            </p>
+
+            <blockquote class="pull-quote">
+              “Echados en el pasto mirando al cielo en el malecón, el mundo se silenció… y ahí entendimos lo que era hacer ‘click’.”
+            </blockquote>
+
+            <p>
+              Aquella noche en el malecón de Lima se volvió nuestro momento favorito: tú y yo echados en el pasto, mirando el cielo, dejando que el ruido de la ciudad desapareciera. Exactamente como ese <em>“click”</em> de <strong>Hotel Transilvania</strong>, donde el tiempo decide hacer una pausa porque sabe que algo verdadero acaba de empezar.
+            </p>
+            <p>
+              Al día siguiente, cuando tocó despedirse, ninguno quería que el reloj siguiera avanzando. Y aunque la distancia volvió a aparecer en el mapa, no pudo contra las ganas de cuidarnos: días después llegó ese ramo virtual programado especialmente para ti, recordándote que incluso lejos, siempre hay formas de hacerse presente.
+            </p>
+          </div>
+        </div>
+
+        <!-- Columna Lateral con Recuadros Vintage -->
+        <aside class="col-side">
+
+          <!-- Recuadro 1: El Clima entre Cusco y Azángaro -->
+          <div class="vintage-box">
+            <div class="vintage-box-inner">
+              <h4 class="box-title">El Clima: Cusco &amp; Azángaro</h4>
+              <div class="weather-cities">
+                <div class="weather-city">
+                  <strong>CUSCO</strong>
+                  <span>100% Team Frío</span>
+                </div>
+                <div class="weather-city">
+                  <strong>AZÁNGARO</strong>
+                  <span>100% Team Frío</span>
+                </div>
+              </div>
+              <div class="weather-badge">Separados por ~6 horas • Team Frío antes que calor</div>
+              <p class="weather-text">
+                <strong>Estado actual:</strong> Días nublados con alta probabilidad de lluvia, pero despejándose cada vez que llega un audio o mensaje tuyo. <em>Rayito de luz confirmado.</em>
+              </p>
+              <p class="weather-text">
+                <strong>Recomendación:</strong> Abrigarse bien, comer a sus horas y tomar algo calientito.
+              </p>
+            </div>
+          </div>
+
+          <!-- Recuadro 2: Récord de la Racha de Gianzo -->
+          <div class="vintage-box">
+            <div class="vintage-box-inner">
+              <h4 class="box-title">Récord de la Racha de Gianzo</h4>
+              <div class="record-stat">
+                <div class="big-label">Racha Invicta</div>
+                <div class="sub-label">TikTok • Edición Oficial</div>
+              </div>
+              <p class="weather-text" style="text-align: center;">
+                Celebramos la racha diaria de <strong>“Gianzo”</strong>, los stickers infinitos de <strong>gatitos y Snoopy</strong>, y ese intercambio eterno de audios que tiene el poder de iluminar cualquier día gris.
+              </p>
+            </div>
+          </div>
+
+          <!-- Recuadro 3: Playlist de la Edición -->
+          <div class="vintage-box">
+            <div class="vintage-box-inner">
+              <h4 class="box-title">Playlist de la Edición</h4>
+              <ul class="playlist-list">
+                <li>
+                  <span class="song-name">Brillas</span>
+                  <span class="artist">León Larregui</span>
+                </li>
+                <li>
+                  <span class="song-name">Perfect</span>
+                  <span class="artist">Ed Sheeran</span>
+                </li>
+                <li>
+                  <span class="song-name">Tú</span>
+                  <span class="artist">Maye</span>
+                </li>
+                <li>
+                  <span class="song-name">Photograph</span>
+                  <span class="artist">Ed Sheeran</span>
+                </li>
+                <li>
+                  <span class="song-name">Until I Found You</span>
+                  <span class="artist">Stephen Sanchez</span>
+                </li>
+              </ul>
+              <p class="culture-note">
+                <strong>Agenda cultural:</strong> Maratón oficial de <em>Crepúsculo</em> acompañada de chocolates <em>La Ibérica</em> y <em>Sublime</em>.
+              </p>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+
+      <!-- Columna de Opinión -->
+      <section class="opinion-section">
+        <div class="opinion-box">
+          <div class="opinion-header">
+            <div class="section-tag">Columna de Opinión</div>
+            <h2>Para mi niña, Gigi</h2>
+          </div>
+          <div class="opinion-text">
+            <p class="drop-cap">
+              Giani, hoy se cumple nuestro primer mes y quería dejar escrito en papel —aunque sea digital— lo feliz que me hace coincidir contigo. No es solo el cariño que crece cada día, sino la calma tan bonita que me transmites cuando hablamos, cuando nos reímos de cualquier tontería o cuando me cuentas cómo te fue.
+            </p>
+            <p>
+              Hay cosas tuyas que me encantan sin esfuerzo: el brillo de tus ojitos, tu sonrisa sincera, tu risa contagiosa y esa alegría tan tuya que me recuerda a la <em>“Gigi pequeña”</em> siendo feliz otra vez. Verte así vale todo.
+            </p>
+            <p>
+              También quiero decirte que te admiro muchísimo. Admiro tu esfuerzo, tu disciplina y la forma en que persigues tus metas. Sé que muy pronto te veré sosteniendo ese futuro título de <strong>Ingeniera</strong>, y me llena de orgullo poder acompañarte en este camino.
+            </p>
+            <p>
+              Sé que a veces los kilómetros pesan, pero créeme que esta distancia es solo un capítulo temporal antes de nuestro próximo reencuentro. Gracias por este primer mes, por tu paciencia, por tu ternura y por ser exactamente tú.
+            </p>
+          </div>
+          <div class="opinion-signature">
+            Con todo mi cariño,<br />
+            <strong>— Renzo</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pie de página editorial -->
+      <footer class="newspaper-footer">
+        <p class="editorial-quote">
+          “Cuando el amor es verdadero, no hay distancia, ni tiempo, ni personas que lo detengan.”
+        </p>
+        <div class="footer-actions">
+          <a href="#cuponera" class="btn-to-coupons">Ir a la Cuponera Dorada ↓</a>
+          <button type="button" class="btn-print" onclick="window.print()">Imprimir / Descargar Periódico</button>
+        </div>
+      </footer>
+
+    </article>
+  </section>
+
+  <!-- ===================================================================
+       SECCIÓN 2: CUPONERA DORADA
+       =================================================================== -->
+  <section id="cuponera" class="coupons-section">
+    <div class="coupons-container">
+
+      <header class="coupons-header">
+        <div class="coupons-eyebrow">Edición Limitada • Solo para Gigi</div>
+        <h2 class="coupons-title">Cuponera Dorada</h2>
+        <p class="coupons-subtitle">
+          Válidos para Nuestro Reencuentro (y nuestras próximas llamadas) • Edición Exclusiva para Gigi
+        </p>
+
+        <div class="coupons-status-bar">
+          <span class="counter-text" id="redeemed-counter">Vales canjeados: 0 / 6</span>
+          <button type="button" class="btn-reset" id="reset-coupons-btn">Reiniciar vales</button>
+        </div>
+      </header>
+
+      <!-- Grid de 6 vales digitales -->
+      <div class="coupons-grid" id="coupons-grid">
+        <!-- Se renderizan dinámicamente con JavaScript -->
+      </div>
+
+      <footer class="coupons-footer">
+        Sin fecha de vencimiento • Canjeables uno por uno o todos juntos en nuestro próximo reencuentro.
+      </footer>
+
+    </div>
+  </section>
+
+  <!-- Modal de Confirmación Negro / Dorado -->
+  <div class="modal-overlay" id="redeem-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-tag">Confirmación de Canje</div>
+      <h3 class="modal-title" id="modal-title">Nombre del Vale</h3>
+      <p class="modal-message">
+        ¡Hecho! Toma captura o avísame para hacerlo realidad ❤️
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-confirm" id="confirm-redeem-btn">Confirmar Canje</button>
+        <button type="button" class="btn-modal-cancel" id="cancel-redeem-btn">Ahora no</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       DATOS DE LA CUPONERA DORADA
+       ===================================================================== */
+    const COUPONS_DATA = [
+      {
+        id: '001',
+        serial: 'GIANZO-001-ABRAZO',
+        title: 'Abrazo de 5 Minutos Sin Soltarnos',
+        desc: 'Para compensar cada día entre Cusco y Azángaro y esa despedida donde queríamos detener el tiempo. Sin apuros, solo nosotros.'
+      },
+      {
+        id: '002',
+        serial: 'GIANZO-002-PELICULA',
+        title: 'Elegir la Próxima Película',
+        desc: 'Tienes el control absoluto del catálogo. Válido para videollamada o presencial. Maratón de Crepúsculo incluida.'
+      },
+      {
+        id: '003',
+        serial: 'GIANZO-003-CENA',
+        title: 'Cena Favorita a Elección',
+        desc: 'Tú eliges el lugar o el antojo. Incluye opción de panqueques, waffles o tu postre favorito, y un chocolate para el camino.'
+      },
+      {
+        id: '004',
+        serial: 'GIANZO-004-RELAX',
+        title: 'Masaje Relajante y Piojito',
+        desc: 'Para después de los días cansados de oficina o de avanzar tu producto final. Garantía de relajación total hasta quedarte dormida.'
+      },
+      {
+        id: '005',
+        serial: 'GIANZO-005-COMPRAS',
+        title: 'Tarde de Compras Sin Prisa',
+        desc: 'Acompañamiento VIP con paciencia infinita y opinión honesta en cada vestidor, igual o mejor que aquella salida improvisada.'
+      },
+      {
+        id: '006',
+        serial: 'GIANZO-006-GOLPE',
+        title: 'Pase Libre: ¿Un Golpe No Quieres?',
+        desc: 'Válido para canjear tu frase estrella en cualquier momento, con cero quejas y acompañado de unos Doritos o un detalle sorpresa.'
+      }
+    ];
+
+    const STORAGE_KEY = 'gianzo_cuponera_primer_mes_v1';
+    let redeemedMap = {};
+    let pendingCouponId = null;
+
+    // Cargar estado guardado en localStorage
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        redeemedMap = raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        redeemedMap = {};
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(redeemedMap));
+      } catch (e) {
+        // Si localStorage no está disponible, se mantiene en memoria
+      }
+    }
+
+    function getFormattedDate() {
+      const now = new Date();
+      return now.toLocaleDateString('es-PE', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      }).toUpperCase();
+    }
+
+    // Renderizar los 6 vales
+    function renderCoupons() {
+      const grid = document.getElementById('coupons-grid');
+      grid.innerHTML = '';
+
+      COUPONS_DATA.forEach(coupon => {
+        const isRedeemed = Boolean(redeemedMap[coupon.id]);
+        const dateText = isRedeemed ? redeemedMap[coupon.id] : '';
+
+        const card = document.createElement('div');
+        card.className = 'ticket-card' + (isRedeemed ? ' redeemed' : '');
+        card.innerHTML = `
+          <div class="ticket-shimmer"></div>
+          <div class="ticket-stamp">
+            CANJEADO
+            <span>${dateText}</span>
+          </div>
+          <div>
+            <div class="ticket-top">
+              <span>VALE N° ${coupon.id}</span>
+              <span>EDICIÓN GIANZO</span>
+            </div>
+            <h3 class="ticket-title">${coupon.title}</h3>
+            <p class="ticket-desc">${coupon.desc}</p>
+          </div>
+          <div class="ticket-bottom">
+            <div class="ticket-serial">SERIE: ${coupon.serial}</div>
+            <button
+              type="button"
+              class="btn-redeem"
+              ${isRedeemed ? 'disabled' : ''}
+              data-id="${coupon.id}"
+            >
+              ${isRedeemed ? 'VALE CANJEADO ✓' : 'CANJEAR VALE'}
+            </button>
+          </div>
+        `;
+
+        if (!isRedeemed) {
+          const btn = card.querySelector('.btn-redeem');
+          btn.addEventListener('click', () => openRedeemModal(coupon));
+        }
+
+        grid.appendChild(card);
+      });
+
+      const count = Object.keys(redeemedMap).length;
+      document.getElementById('redeemed-counter').textContent = `Vales canjeados: ${count} / ${COUPONS_DATA.length}`;
+    }
+
+    // Modal de confirmación
+    const modal = document.getElementById('redeem-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const confirmBtn = document.getElementById('confirm-redeem-btn');
+    const cancelBtn = document.getElementById('cancel-redeem-btn');
+
+    function openRedeemModal(coupon) {
+      pendingCouponId = coupon.id;
+      modalTitle.textContent = coupon.title;
+      modal.classList.add('open');
+    }
+
+    function closeRedeemModal() {
+      pendingCouponId = null;
+      modal.classList.remove('open');
+    }
+
+    confirmBtn.addEventListener('click', () => {
+      if (!pendingCouponId) return;
+      redeemedMap[pendingCouponId] = getFormattedDate();
+      saveState();
+      renderCoupons();
+      closeRedeemModal();
+      launchGoldenSparkles();
+    });
+
+    cancelBtn.addEventListener('click', closeRedeemModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeRedeemModal();
+    });
+
+    // Reiniciar vales
+    document.getElementById('reset-coupons-btn').addEventListener('click', () => {
+      redeemedMap = {};
+      saveState();
+      renderCoupons();
+    });
+
+    /* =====================================================================
+       ANIMACIÓN DE DESTELLOS DORADOS EN CANVAS
+       ===================================================================== */
+    const canvas = document.getElementById('sparkles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationFrameId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchGoldenSparkles() {
+      const colors = ['#f3d27a', '#d4af37', '#fff4cc', '#9e7b20'];
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+
+      for (let i = 0; i < 90; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.5 + Math.random() * 7.5;
+        particles.push({
+          x: centerX,
+          y: centerY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          size: 2 + Math.random() * 4.5,
+          alpha: 1,
+          decay: 0.014 + Math.random() * 0.018,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      if (!animationFrameId) {
+        animateSparkles();
+      }
+    }
+
+    function animateSparkles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.12; // gravedad suave
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(index, 1);
+          return;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      if (particles.length > 0) {
+        animationFrameId = requestAnimationFrame(animateSparkles);
+      } else {
+        animationFrameId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    /* =====================================================================
+       ACTUALIZAR PESTAÑA ACTIVA AL HACER SCROLL
+       ===================================================================== */
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const sections = ['periodico', 'cuponera'].map(id => document.getElementById(id));
+
+    function updateActiveTab() {
+      const scrollPos = window.scrollY + 180;
+      let currentId = 'periodico';
+      sections.forEach(sec => {
+        if (sec && scrollPos >= sec.offsetTop) {
+          currentId = sec.id;
+        }
+      });
+      navTabs.forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.tab === currentId);
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveTab, { passive: true });
+
+    // Inicializar
+    loadState();
+    renderCoupons();
+  </script>
+</body>
+</html>
